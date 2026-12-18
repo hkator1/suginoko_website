@@ -24,7 +24,7 @@ test('all images load (naturalWidth>0) on every page',async()=>{
   await ctx.close();});
 test('desktop: header is horizontal, dropdown opens on hover, CTA mailto',async()=>{
   const p=await (await br.newContext({viewport:{width:1440,height:900}})).newPage();await p.goto(B+'/');
-  const tops=await p.$$eval('header .wp-block-navigation__container > li',l=>l.map(e=>Math.round(e.getBoundingClientRect().y)));assert.equal(new Set(tops).size,1,'menu items on one row');
+  const tops=await p.$$eval('header .wp-block-navigation__container > li',l=>l.filter(e=>e.offsetParent).map(e=>Math.round(e.getBoundingClientRect().y)));assert.equal(new Set(tops).size,1,'menu items on one row');
   const sub=p.locator('.wp-block-navigation__container > li:nth-child(2) .wp-block-navigation__submenu-container');
   assert.equal(await sub.isVisible(),false); await p.hover('.wp-block-navigation__container > li:nth-child(2)'); assert.equal(await sub.isVisible(),true);
   assert.equal(await p.getAttribute('header .wp-block-buttons a','href'),'/入園募集/');assert.equal(await p.getAttribute('.wp-block-navigation__container > li:last-child a','href'),'mailto:contact@suginokoschool.com');});
@@ -64,3 +64,11 @@ test('2027 enrollment: header CTA → page; form link opens Google Form (new tab
   assert.equal(await p.getAttribute('.sg-notice .wp-block-button__link','href'),form);assert.equal(await p.getAttribute('.sg-notice .wp-block-button__link','target'),'_blank');
   await p.click('header .wp-block-buttons a');await p.waitForURL('**/入園募集/**');assert.equal(await p.getAttribute('.sg-enroll .wp-block-button__link','href'),form);
   assert.equal(await p.getAttribute('.sg-enroll a[href^=tel]','href'),'tel:+14258697651');});
+test('mobile hamburger contains the 2027 enrollment link; desktop menu does not duplicate it',async()=>{
+  const m=await (await br.newContext({viewport:{width:390,height:800}})).newPage();await m.goto(B+'/');
+  await m.click('.wp-block-navigation__responsive-container-open');await m.click('.wp-block-navigation__responsive-container-content >> text=2027年度 入園募集');await m.waitForURL('**/入園募集/**');
+  const d=await (await br.newContext({viewport:{width:1440,height:900}})).newPage();await d.goto(B+'/');
+  assert.equal(await d.locator('.wp-block-navigation__container >> text=2027年度 入園募集').isVisible(),false);});
+test('enrollment page: flyer image loads and opens in lightbox',async()=>{
+  const p=await (await br.newContext({viewport:{width:1440,height:900}})).newPage();await p.goto(B+'/入園募集/',{waitUntil:'networkidle'});
+  assert.ok(await p.$eval('.sg-enroll__flyer img',i=>i.complete&&i.naturalWidth>0));await p.click('.sg-enroll__flyer a');assert.equal(await p.locator('.sg-lightbox').isVisible(),true);});
