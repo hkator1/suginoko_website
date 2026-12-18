@@ -39,7 +39,12 @@
 | Gallery lightbox | Jetpack Carousel (with EXIF/comments) | simple viewer: arrows, dots, swipe, Esc | Jetpack is WP-only |
 | Reduced motion | marquee ignores it | marquee stops, scrollable | accessibility |
 | Tracking | WordPress.com stats scripts | none | not the school's own analytics |
-| Images | WP-served variants | local copies, JPEGs capped at 2000px q82; marquee uses 560² crops | performance |
+| Header CTA | 見学予約 (mailto) button | 2027年度 入園募集 → /入園募集/ (見学予約 stays as menu text link); also in mobile hamburger | owner request 2026-12-18 |
+| Home notice | none | 2027 enrollment notice under hero + form button | owner request |
+| New page | none | /入園募集/ (flyer + text + form) | owner request |
+| Tablet/phone header | CTA button wrapped vertically | nowrap, compact menu | UX fix |
+| SEO | basic WP metadata | unique titles/descriptions, JSON-LD, hidden h1s, key alt text, 404, icons, manifest | owner request |
+| Images | WP-served variants | local copies of originals, capped at 2560px (JPEG q90); marquee uses 840² crops | performance |
 
 ## Open decisions
 Hello-World post URL `/2026/05/11/hello-world/` (retire vs redirect); analytics; CMS/editing workflow; Vercel plan/ownership; production DNS.
