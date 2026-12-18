@@ -3,7 +3,7 @@
 import { chromium } from 'playwright-core'; import fs from 'fs'; import { PNG } from 'pngjs'; import pixelmatch from 'pixelmatch';
 const args=process.argv.slice(2); const opt=k=>{const i=args.indexOf(k);return i>=0?args.splice(i,2)[1]:null};
 const LOCAL=opt('--local')||'http://localhost:8766', LIVE=opt('--live')||'https://suginokoschool.com', OUT=opt('--out')||'../scratch/compare';
-const only=args;
+const HIDE=opt('--hide'); const only=args;
 const exe=`${process.env.HOME}/Library/Caches/ms-playwright/chromium-1228/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing`;
 const pages={home:'/',about:'/園について/',class:'/園での生活/',events:'/年間行事/',meals:'/給食/',news:'/news/'};
 const W=[1440,768,390]; fs.mkdirSync(OUT,{recursive:true});
@@ -16,9 +16,9 @@ const collect=()=>{
   document.querySelectorAll('header a, main a, footer a').forEach(e=>out.links.push({t:e.textContent.replace(/\s+/g,' ').trim(),h:e.getAttribute('href')}));
   return out;
 };
-async function load(ctx,url){
+async function load(ctx,url,hide){
   const p=await ctx.newPage(); await p.goto(url,{waitUntil:'load',timeout:60000}).catch(e=>console.log('  goto',e.message));
-  await p.addStyleTag({content:'*{animation:none!important;transition:none!important}'}); // freeze marquee for stable compare
+  await p.addStyleTag({content:'*{animation:none!important;transition:none!important}'+(hide&&HIDE?HIDE+'{display:none!important}':'')}); // freeze marquee for stable compare
   await p.evaluate(async()=>{document.querySelectorAll('img[loading=lazy]').forEach(i=>i.loading='eager');for(let y=0;y<document.documentElement.scrollHeight;y+=500){scrollTo(0,y);await new Promise(r=>setTimeout(r,80));}scrollTo(0,0)});
   await p.waitForLoadState('networkidle',{timeout:8000}).catch(()=>{}); await p.waitForTimeout(2500);
   return p;
@@ -28,7 +28,7 @@ for(const w of W){
   const ctx=await b.newContext({viewport:{width:w,height:900}});
   for(const [k,path] of Object.entries(pages)){
     if(only.length&&!only.includes(k))continue;
-    const [pl,pn]=[await load(ctx,LIVE+path),await load(ctx,LOCAL+path)];
+    const [pl,pn]=[await load(ctx,LIVE+path,false),await load(ctx,LOCAL+path,true)];
     const [a,c]=[await pl.evaluate(collect),await pn.evaluate(collect)];
     const issues=[];
     if(Math.abs(a.h-c.h)>4) issues.push(`height live ${a.h} vs local ${c.h}`);
