@@ -74,3 +74,14 @@ html.sg-lb-open { overflow: hidden; }
 /* Enrollment link inside the mobile hamburger overlay only (desktop already has the header button) */
 .sg-mobile-only { display: none !important; }
 .wp-block-navigation__responsive-container.is-menu-open .sg-mobile-only { display: block !important; }
+
+/* Header UX (tablet/mobile): keep the CTA on one line, compact the menu so it never stacks vertically. */
+header .wp-block-buttons .wp-block-button__link { white-space: nowrap; }
+@media (min-width: 600px) and (max-width: 1100px) {
+  header .wp-block-navigation__container { gap: 4px 18px; }
+  header .wp-block-navigation-item__content { font-size: 15px; white-space: nowrap; }
+  header .wp-block-buttons .wp-block-button__link { font-size: 15px; padding: 8px 14px !important; }
+}
+@media (max-width: 599px) {
+  header .wp-block-buttons .wp-block-button__link { font-size: 14px; padding: 8px 12px !important; line-height: 1.3; }
+}

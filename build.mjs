@@ -57,6 +57,7 @@ ${ogImg?`<meta name="twitter:image" content="${ogImg}">`:''}
 <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
 <link rel="apple-touch-icon" href="/icons/icon-180.png">
+${isHome?`<link rel="preload" as="image" href="${hero.match(/src="([^"]+)"/)[1]}" fetchpriority="high">`:''}
 <link rel="stylesheet" href="/css/wp-a.css?v=${ver}">
 <link rel="stylesheet" href="/css/page-${m.cssFrom||name}.css?v=${ver}">
 <link rel="stylesheet" href="/css/wp-b.css?v=${ver}">

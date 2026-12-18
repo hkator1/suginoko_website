@@ -27,7 +27,7 @@ test('desktop: header is horizontal, dropdown opens on hover, CTA mailto',async(
   const tops=await p.$$eval('header .wp-block-navigation__container > li',l=>l.filter(e=>e.offsetParent).map(e=>Math.round(e.getBoundingClientRect().y)));assert.equal(new Set(tops).size,1,'menu items on one row');
   const sub=p.locator('.wp-block-navigation__container > li:nth-child(2) .wp-block-navigation__submenu-container');
   assert.equal(await sub.isVisible(),false); await p.hover('.wp-block-navigation__container > li:nth-child(2)'); assert.equal(await sub.isVisible(),true);
-  assert.equal(await p.getAttribute('header .wp-block-buttons a','href'),'/入園募集/');assert.equal(await p.getAttribute('.wp-block-navigation__container > li:last-child a','href'),'mailto:contact@suginokoschool.com');});
+  assert.equal(await p.getAttribute('header .wp-block-buttons a','href'),'/入園募集/');assert.equal(await p.getAttribute('.wp-block-navigation__container > li:nth-last-child(2) a','href'),'mailto:contact@suginokoschool.com');});
 test('desktop: keyboard focus opens dropdown, Escape closes',async()=>{
   const p=await (await br.newContext({viewport:{width:1440,height:900}})).newPage();await p.goto(B+'/');
   await p.focus('.wp-block-navigation__container > li:nth-child(2) > a'); await p.keyboard.press('Tab');

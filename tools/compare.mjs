@@ -12,7 +12,7 @@ const collect=()=>{
   const R=e=>{const r=e.getBoundingClientRect();return [Math.round(r.x),Math.round(r.y+scrollY),Math.round(r.width),Math.round(r.height)]};
   const out={imgs:[],text:[],links:[],h:document.documentElement.scrollHeight,sw:document.documentElement.scrollWidth};
   document.querySelectorAll('main img, header img').forEach(e=>out.imgs.push({m:!!e.closest('#suginoko-track'),f:(e.currentSrc||e.src),r:R(e),fit:getComputedStyle(e).objectFit,alt:e.alt}));
-  document.querySelectorAll('main :is(h1,h2,h3,h4,h5,h6,p,li,figcaption), footer p').forEach(e=>{const t=e.textContent.replace(/\s+/g,' ').trim(); if(t){const c=getComputedStyle(e);out.text.push({t,r:R(e),fs:c.fontSize,col:c.color,ff:c.fontFamily.split(',')[0],fw:c.fontWeight,ta:c.textAlign})}});
+  document.querySelectorAll('main :is(h1,h2,h3,h4,h5,h6,p,li,figcaption), footer p').forEach(e=>{if(e.closest('.screen-reader-text,.sg-notice,.sg-enroll')||e.classList.contains('screen-reader-text'))return;const t=e.textContent.replace(/\s+/g,' ').trim(); if(t){const c=getComputedStyle(e);out.text.push({t,r:R(e),fs:c.fontSize,col:c.color,ff:c.fontFamily.split(',')[0],fw:c.fontWeight,ta:c.textAlign})}});
   document.querySelectorAll('header a, main a, footer a').forEach(e=>out.links.push({t:e.textContent.replace(/\s+/g,' ').trim(),h:e.getAttribute('href')}));
   return out;
 };
