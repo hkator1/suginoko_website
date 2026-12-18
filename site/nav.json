@@ -1,0 +1,22 @@
+{
+  "_help": "Header menu. Each item: label, href, optional children. Edit here; run `npm run build`.",
+  "items": [
+    {"label": "トップページ", "href": "/"},
+    {"label": "園について", "href": "/園について/", "children": [
+      {"label": "ごあいさつ", "href": "/園について/#goaisatsu"},
+      {"label": "スタッフ紹介", "href": "/園について/#staff"},
+      {"label": "施設紹介", "href": "/園について/#shisetsu"}
+    ]},
+    {"label": "園での生活", "href": "/園での生活/", "children": [
+      {"label": "クラス案内", "href": "/園での生活/#class", "children": [
+        {"label": "保育園", "href": "/園での生活/#hoikuen"},
+        {"label": "幼稚園", "href": "/園での生活/#yochien"}
+      ]},
+      {"label": "年間行事", "href": "/年間行事/"},
+      {"label": "給食", "href": "/給食/"}
+    ]},
+    {"label": "お知らせ", "href": "/news/"},
+    {"label": "見学予約", "href": "mailto:contact@suginokoschool.com"}
+  ],
+  "cta": {"label": "見学予約", "href": "mailto:contact@suginokoschool.com"}
+}

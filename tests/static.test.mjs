@@ -1,0 +1,50 @@
+// Static/integration checks on dist/ : links, anchors, assets, SEO, no WordPress leftovers.
+import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'fs'; import path from 'path';
+const D='dist', pages=JSON.parse(fs.readFileSync('site/pages.json','utf8')), nav=JSON.parse(fs.readFileSync('site/nav.json','utf8'));
+const file=r=>path.join(D,decodeURIComponent(r),r.endsWith('/')?'index.html':'');
+const html=n=>fs.readFileSync(file(pages[n].route),'utf8');
+const ids=h=>new Set([...h.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]));
+test('six routes exist with expected titles',()=>{
+  assert.deepEqual(Object.values(pages).map(p=>p.route).sort(),['/','/news/','/園について/','/園での生活/','/年間行事/','/給食/'].sort());
+  for(const n in pages){assert.ok(fs.existsSync(file(pages[n].route)),n); assert.ok(html(n).includes('<title>'+pages[n].title.replace(/&/g,'&amp;')+'</title>'),n+' title');}
+});
+test('lang=ja, canonical, description, og present on every page',()=>{for(const n in pages){const h=html(n);assert.match(h,/<html lang="ja">/);assert.match(h,/<link rel="canonical" href="https:\/\/suginokoschool\.com/);assert.match(h,/<meta name="description" content="[^"]+/,n);assert.match(h,/og:title/);}});
+test('menu matches nav.json order and labels',()=>{
+  const labels=[];(function w(a){for(const i of a){labels.push(i.label);if(i.children)w(i.children)}})(nav.items);
+  const h=html('home'); const got=[...h.matchAll(/wp-block-navigation-item__label">([^<]+)</g)].map(m=>m[1]);
+  assert.deepEqual(got,labels);
+  assert.deepEqual(labels,['トップページ','園について','ごあいさつ','スタッフ紹介','施設紹介','園での生活','クラス案内','保育園','幼稚園','年間行事','給食','お知らせ','見学予約']);
+});
+test('every internal link resolves, and every #anchor exists on target page',()=>{
+  for(const n in pages){const h=html(n);
+    for(const m of h.matchAll(/href="([^"]+)"/g)){const u=m[1];
+      if(/^(mailto:|tel:|https?:|#)/.test(u)||u.startsWith('/css/')||u.startsWith('/images/')||u.startsWith('/js/')) continue;
+      const [p,a]=u.split('#'); const f=file(p.endsWith('/')?p:p+'/'); assert.ok(fs.existsSync(f),`${n}: ${u} -> missing page`);
+      if(a) assert.ok(ids(fs.readFileSync(f,'utf8')).has(a),`${n}: ${u} -> missing anchor #${a}`);}
+    for(const m of h.matchAll(/href="#([^"]+)"/g)) assert.ok(ids(h).has(m[1]),`${n}: local anchor #${m[1]}`);}
+});
+test('every local asset referenced exists (src, css url)',()=>{
+  const refs=new Set();
+  for(const n in pages){const h=html(n);for(const m of h.matchAll(/(?:src|href)="(\/(?:images|fonts|css|js)\/[^"?]+)/g))refs.add(m[1]);}
+  for(const f of fs.readdirSync(D+'/css'))for(const m of fs.readFileSync(D+'/css/'+f,'utf8').matchAll(/url\(["']?(\/[^)"'?#]+)/g))refs.add(m[1]);
+  for(const r of refs) assert.ok(fs.existsSync(path.join(D,decodeURIComponent(r))),'missing '+r);
+});
+test('no WordPress origin / CDN dependencies or tracking left in output',()=>{
+  for(const n in pages){const h=html(n);
+    for(const bad of ['mikiko1113','wordpress.com','wp.com','stats.wp','gravatar','jetpack','/wp-content/','page_id='])
+      assert.ok(!h.replace(/wp-block-jetpack-map/g,'').toLowerCase().includes(bad),`${n} contains ${bad}`);}
+  for(const f of fs.readdirSync(D+'/css')){const c=fs.readFileSync(D+'/css/'+f,'utf8');assert.ok(!/url\(["']?https?:/.test(c),f+' has remote url()');}
+});
+test('all images have alt attribute; same-origin only',()=>{
+  for(const n in pages){for(const m of html(n).matchAll(/<img\b[^>]*>/g)){assert.match(m[0],/\salt="/,n+' '+m[0].slice(0,80));assert.ok(!/src="https?:/.test(m[0]),n+' remote img');}}
+});
+test('CTA + contact info',()=>{const h=html('home');assert.match(h,/href="mailto:contact@suginokoschool\.com"/);for(const s of ['(425) 869-7651','8460 160th Ave. NE Redmond, WA 98052','contact@suginokoschool.com','午前8時から午後6時'])assert.ok(h.includes(s),s);});
+test('sitemap + robots',()=>{const s=fs.readFileSync(D+'/sitemap.xml','utf8');for(const p of Object.values(pages))assert.ok(s.includes('https://suginokoschool.com'+p.route));assert.ok(!s.includes('hello-world'));assert.match(fs.readFileSync(D+'/robots.txt','utf8'),/Sitemap:/);});
+test('single h1-less structure sanity: main landmark + skip link target',()=>{for(const n in pages){const h=html(n);assert.match(h,/<main id="wp--skip-link--target"/);assert.match(h,/href="#wp--skip-link--target"/);}});
+test('vercel.json: legacy ?page_id redirects cover all six pages, build settings',()=>{
+  const v=JSON.parse(fs.readFileSync('vercel.json','utf8')); assert.equal(v.outputDirectory,'dist'); assert.equal(v.buildCommand,'node build.mjs');
+  const map=Object.fromEntries(v.redirects.filter(r=>r.has).map(r=>[r.has[0].value,r.destination]));
+  assert.deepEqual(map,{4:'/',10:'/news/',59:'/園での生活/',179:'/年間行事/',1088:'/給食/',1454:'/園について/'});
+  for(const d of Object.values(map)) assert.ok(fs.existsSync(file(d)),d);
+});
+test('og:image of every page exists locally',()=>{for(const n in pages){const m=html(n).match(/og:image" content="https:\/\/suginokoschool\.com(\/images\/[^"]+)/);if(m)assert.ok(fs.existsSync(D+decodeURIComponent(m[1])),n+' '+m[1]);}});

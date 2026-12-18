@@ -1,0 +1,11 @@
+import { chromium } from 'playwright-core';
+const exe=`${process.env.HOME}/Library/Caches/ms-playwright/chromium-1228/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing`;
+const b=await chromium.launch({executablePath:exe});
+const p=await (await b.newContext({viewport:{width:1440,height:900}})).newPage();
+await p.goto('https://suginokoschool.com/年間行事/',{waitUntil:'load'}); await p.waitForTimeout(3000);
+const a=p.locator('main a:has(img)').first(); console.log('href',await a.getAttribute('href'),'class',await a.getAttribute('class'));
+console.log('imgs with lightbox attr',await p.$$eval('main figure img[data-wp-on--click], main .wp-lightbox-container',e=>e.length));
+await a.scrollIntoViewIfNeeded(); await a.click(); await p.waitForTimeout(1500);
+console.log('url',p.url(), 'overlay', await p.$$eval('#jp-carousel-loading-overlay, .jp-carousel-overlay, .jp-carousel-wrap',e=>e.length));
+await p.screenshot({path:'../scratch/compare/lb-live.png'});
+await b.close();

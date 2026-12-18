@@ -1,0 +1,14 @@
+{
+  "name": "suginoko-website",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node build.mjs && node --test tests/static.test.mjs tests/e2e.test.mjs",
+    "test:static": "node build.mjs && node --test tests/static.test.mjs",
+    "compare": "node build.mjs && node tools/compare.mjs",
+    "serve": "node tools/serve.mjs"
+  },
+  "dependencies": { "playwright-core": "^1.50.0" },
+  "devDependencies": { "pixelmatch": "^6.0.0", "pngjs": "^7.0.0" }
+}

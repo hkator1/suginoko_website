@@ -1,0 +1,26 @@
+/* Site-specific overrides on top of the WordPress-derived CSS (wp-a, page-NAME, wp-b). Put new edits here. */
+
+/* Accessibility: respect reduced motion — stop the home photo marquee and let it scroll by hand. */
+@media (prefers-reduced-motion: reduce) {
+  #suginoko-track { animation: none !important; }
+  #suginoko-marquee { overflow-x: auto !important; }
+}
+
+/* Map embed (replaces the WordPress.com Jetpack/Apple Maps block). */
+.suginoko-map iframe { width: 100%; height: 500px; display: block; border: 0; }
+
+/* Lightbox */
+.sg-lightbox { position: fixed; inset: 0; z-index: 100000; background: #000; display: flex; align-items: center; justify-content: center; }
+.sg-lightbox[hidden] { display: none; }
+.sg-lb-img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.sg-lightbox button { position: absolute; background: none; border: 0; color: #fff; cursor: pointer; line-height: 1; padding: 12px; opacity: .8; font-family: inherit; }
+.sg-lightbox button:hover, .sg-lightbox button:focus-visible { opacity: 1; }
+.sg-lb-close { top: 16px; right: 24px; font-size: 36px; }
+.sg-lb-prev, .sg-lb-next { top: 50%; transform: translateY(-50%); font-size: 56px; }
+.sg-lb-prev { left: 28px; } .sg-lb-next { right: 28px; }
+.sg-lb-single .sg-lb-prev, .sg-lb-single .sg-lb-next, .sg-lb-single .sg-lb-dots { display: none; }
+.sg-lb-dots { position: absolute; left: 36px; bottom: 24px; display: flex; gap: 8px; }
+.sg-lb-dots span { width: 8px; height: 8px; border-radius: 50%; background: #666; }
+.sg-lb-dots span.on { background: #fff; }
+html.sg-lb-open { overflow: hidden; }
+@media (max-width: 600px) { .sg-lb-prev { left: 4px; } .sg-lb-next { right: 4px; } .sg-lb-prev, .sg-lb-next { font-size: 44px; } }

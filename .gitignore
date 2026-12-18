@@ -1,0 +1,7 @@
+node_modules/
+dist/
+scratch/
+private/
+.DS_Store
+.env*
+*.xml.bak
