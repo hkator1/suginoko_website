@@ -5,7 +5,7 @@ const file=r=>path.join(D,decodeURIComponent(r),r.endsWith('/')?'index.html':'')
 const html=n=>fs.readFileSync(file(pages[n].route),'utf8');
 const ids=h=>new Set([...h.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]));
 test('six routes exist with expected titles',()=>{
-  assert.deepEqual(Object.values(pages).map(p=>p.route).sort(),['/','/news/','/園について/','/園での生活/','/年間行事/','/給食/'].sort());
+  assert.deepEqual(Object.values(pages).map(p=>p.route).sort(),['/','/news/','/園について/','/園での生活/','/年間行事/','/給食/','/入園募集/'].sort());
   for(const n in pages){assert.ok(fs.existsSync(file(pages[n].route)),n); assert.ok(html(n).includes('<title>'+pages[n].title.replace(/&/g,'&amp;')+'</title>'),n+' title');}
 });
 test('lang=ja, canonical, description, og present on every page',()=>{for(const n in pages){const h=html(n);assert.match(h,/<html lang="ja">/);assert.match(h,/<link rel="canonical" href="https:\/\/suginokoschool\.com/);assert.match(h,/<meta name="description" content="[^"]+/,n);assert.match(h,/og:title/);}});
@@ -38,7 +38,7 @@ test('no WordPress origin / CDN dependencies or tracking left in output',()=>{
 test('all images have alt attribute; same-origin only',()=>{
   for(const n in pages){for(const m of html(n).matchAll(/<img\b[^>]*>/g)){assert.match(m[0],/\salt="/,n+' '+m[0].slice(0,80));assert.ok(!/src="https?:/.test(m[0]),n+' remote img');}}
 });
-test('CTA + contact info',()=>{const h=html('home');assert.match(h,/href="mailto:contact@suginokoschool\.com"/);for(const s of ['(425) 869-7651','8460 160th Ave. NE Redmond, WA 98052','contact@suginokoschool.com','午前8時から午後6時'])assert.ok(h.includes(s),s);});
+test('CTA (2027 enrollment) + menu mailto + contact info + enrollment form link',()=>{const h=html('home');assert.match(h,/href="mailto:contact@suginokoschool\.com"/);assert.match(h,/<a class="wp-block-button__link wp-element-button" href="\/入園募集\/">2027年度 入園募集<\/a>/);const FORM='https://docs.google.com/forms/d/1FUva9d7PxhT_SjT_IoJ_9QYQxk0Krh-XTx4yBn5yl64/viewform';assert.ok(h.includes('href="'+FORM+'"'),'form on home');assert.ok(html('enrollment').includes('href="'+FORM+'"'),'form on enrollment page');assert.ok(h.indexOf('sg-notice')>h.indexOf('wp-block-cover')&&h.indexOf('sg-notice')<h.indexOf('<main'),'notice sits between hero and main');const e=html('enrollment');assert.ok(e.includes('href="tel:+14258697651"')&&e.includes('href="mailto:contact@suginokoschool.com"'));assert.ok(!/\{\{/.test(h+e),'unresolved placeholder');for(const s of ['(425) 869-7651','8460 160th Ave. NE Redmond, WA 98052','contact@suginokoschool.com','午前8時から午後6時'])assert.ok(h.includes(s),s);});
 test('sitemap + robots',()=>{const s=fs.readFileSync(D+'/sitemap.xml','utf8');for(const p of Object.values(pages))assert.ok(s.includes('https://suginokoschool.com'+p.route));assert.ok(!s.includes('hello-world'));assert.match(fs.readFileSync(D+'/robots.txt','utf8'),/Sitemap:/);});
 test('single h1-less structure sanity: main landmark + skip link target',()=>{for(const n in pages){const h=html(n);assert.match(h,/<main id="wp--skip-link--target"/);assert.match(h,/href="#wp--skip-link--target"/);}});
 test('vercel.json: legacy ?page_id redirects cover all six pages, build settings',()=>{

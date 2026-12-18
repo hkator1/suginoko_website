@@ -24,3 +24,43 @@
 .sg-lb-dots span.on { background: #fff; }
 html.sg-lb-open { overflow: hidden; }
 @media (max-width: 600px) { .sg-lb-prev { left: 4px; } .sg-lb-next { right: 4px; } .sg-lb-prev, .sg-lb-next { font-size: 44px; } }
+
+/* 2027 enrollment notice (home, under hero) */
+.sg-notice { background: #fff8e1; border-top: 4px solid #d48806; border-bottom: 4px solid #d48806; padding: 28px var(--wp--preset--spacing--40, 20px); color: #444; }
+.sg-notice__inner { max-width: 1000px; margin: 0 auto; font-size: 16px; line-height: 1.8; }
+.sg-notice__title { font-size: clamp(20px, 2.4vw, 28px); line-height: 1.4; margin: 0 0 12px; color: var(--wp--preset--color--theme-1); text-align: center; }
+.sg-notice p { margin: 0 0 8px; }
+.sg-notice__list { margin: 0 0 12px; padding-left: 1.2em; list-style: none; }
+.sg-notice__list li::before { content: "■ "; color: #d48806; margin-left: -1.2em; }
+.sg-notice__sub { text-align: center; margin-top: 8px; }
+.sg-notice__actions { display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center; justify-content: center; margin-top: 16px; }
+.sg-notice__more { color: var(--wp--preset--color--theme-1); text-decoration: underline; }
+.sg-notice .wp-block-button__link { padding: 12px 36px; font-size: 18px; }
+
+/* 2027 enrollment page */
+.sg-enroll { max-width: 960px; margin: 0 auto; color: #444; }
+.sg-enroll__badge { display: inline-block; background: #2fc2ae; color: #fff; border-radius: 999px; padding: 6px 36px; margin: 0 0 12px; font-weight: 500; }
+.sg-enroll__title { font-size: clamp(26px, 4vw, 42px); line-height: 1.3; margin: 0 0 12px; color: #4a3a2a; }
+.sg-enroll__title span { color: #e8557a; margin-right: .4em; }
+.sg-enroll__lead { margin: 0 0 24px; }
+.sg-enroll__steps { list-style: none; margin: 0 0 24px; padding: 0; display: grid; gap: 16px; grid-template-columns: 1fr 1fr; }
+.sg-step { border: 2px solid; border-radius: 20px; padding: 16px 24px; background: #fff; }
+.sg-step h2 { font-size: 20px; margin: 0 0 6px; line-height: 1.3; }
+.sg-step p { margin: 0 0 10px; font-size: 18px; line-height: 1.6; }
+.sg-step--1 { border-color: #f4a6b5; } .sg-step--1 h2 { color: #e8557a; }
+.sg-step--2 { border-color: #7fd8c9; } .sg-step--2 h2 { color: #1f9d8b; }
+.sg-step--3 { border-color: #f6d27a; grid-column: 1 / -1; } .sg-step--3 h2 { color: #d48806; }
+.sg-step--4 { border-color: #a9d3f2; grid-column: 1 / -1; } .sg-step--4 h2 { color: #2c83c7; }
+.sg-enroll__info { border: 2px solid #f4a6b5; background: #fff0f3; border-radius: 20px; padding: 16px 24px; margin-bottom: 16px; }
+.sg-enroll__info h2 { text-align: center; color: #e8557a; font-size: 20px; margin: 0 0 12px; }
+.sg-enroll__cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.sg-enroll__cols > div { background: #fff; border: 2px solid #cfe9e4; border-radius: 14px; padding: 12px 18px; }
+.sg-enroll__cols h3 { color: #e8557a; font-size: 18px; margin: 0 0 4px; }
+.sg-enroll__cols p { margin: 0; }
+.sg-enroll__contact { border: 2px solid #cfe3f5; background: #f1f8ff; border-radius: 20px; padding: 16px 24px; }
+.sg-enroll__contact > p { margin: 0 0 12px; }
+.sg-enroll__contact a { color: #2c83c7; font-weight: 600; }
+.sg-enroll .wp-block-button__link { padding: 10px 32px; }
+@media (max-width: 700px) { .sg-enroll__steps, .sg-enroll__cols { grid-template-columns: 1fr; } .sg-step--3, .sg-step--4 { grid-column: auto; } }
+.sg-enroll .sg-enroll__badge { color: #fff; font-weight: 600; }
+.sg-enroll h1, .sg-enroll h2, .sg-enroll h3, .sg-notice__title { font-weight: 600; }

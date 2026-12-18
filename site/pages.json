@@ -58,5 +58,16 @@
   "ogImage": "https://suginokoschool.com/wp-content/uploads/2026/07/kaze_1.jpg",
   "bodyClass": "wp-singular page-template-default page page-id-10 wp-custom-logo wp-embed-responsive wp-theme-pubassembler is-block-theme customizer-styles-applied jetpack-reblog-enabled",
   "robots": "max-image-preview:large"
+ },
+ "enrollment": {
+  "route": "/入園募集/",
+  "title": "2027年度 幼稚部 入園募集 – すぎのこスクール",
+  "description": "すぎのこスクール幼稚部 2027年度（2027-2028年）新入園申込み受付のお知らせ。申込期間：2027年1月5日（火）13時～1月26日（火）。",
+  "ogTitle": "2027年度 幼稚部 入園募集",
+  "ogDescription": "すぎのこスクール幼稚部 2027年度（2027-2028年）新入園申込み受付のお知らせ。",
+  "ogImage": "https://suginokoschool.com/wp-content/uploads/2026/05/crayon_frame_photo.png",
+  "bodyClass": "wp-singular page-template-default page page-id-enrollment wp-custom-logo wp-embed-responsive wp-theme-pubassembler is-block-theme customizer-styles-applied jetpack-reblog-enabled",
+  "robots": "max-image-preview:large",
+  "cssFrom": "news"
  }
 }

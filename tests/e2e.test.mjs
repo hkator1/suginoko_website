@@ -27,7 +27,7 @@ test('desktop: header is horizontal, dropdown opens on hover, CTA mailto',async(
   const tops=await p.$$eval('header .wp-block-navigation__container > li',l=>l.map(e=>Math.round(e.getBoundingClientRect().y)));assert.equal(new Set(tops).size,1,'menu items on one row');
   const sub=p.locator('.wp-block-navigation__container > li:nth-child(2) .wp-block-navigation__submenu-container');
   assert.equal(await sub.isVisible(),false); await p.hover('.wp-block-navigation__container > li:nth-child(2)'); assert.equal(await sub.isVisible(),true);
-  assert.equal(await p.getAttribute('.wp-block-buttons a','href'),'mailto:contact@suginokoschool.com');});
+  assert.equal(await p.getAttribute('header .wp-block-buttons a','href'),'/入園募集/');assert.equal(await p.getAttribute('.wp-block-navigation__container > li:last-child a','href'),'mailto:contact@suginokoschool.com');});
 test('desktop: keyboard focus opens dropdown, Escape closes',async()=>{
   const p=await (await br.newContext({viewport:{width:1440,height:900}})).newPage();await p.goto(B+'/');
   await p.focus('.wp-block-navigation__container > li:nth-child(2) > a'); await p.keyboard.press('Tab');
@@ -57,3 +57,10 @@ test('events: gallery lightbox opens, navigates, closes',async()=>{
   const lb=p.locator('.sg-lightbox');assert.equal(await lb.isVisible(),true);assert.ok((await p.getAttribute('.sg-lb-img','src')).endsWith(href.split('/').pop()));
   const first=await p.getAttribute('.sg-lb-img','src');await p.keyboard.press('ArrowRight');assert.notEqual(await p.getAttribute('.sg-lb-img','src'),first);
   await p.keyboard.press('Escape');assert.equal(await lb.isVisible(),false);assert.ok(p.url().endsWith('/')||p.url().includes('%'));});
+test('2027 enrollment: header CTA → page; form link opens Google Form (new tab) from home notice and page',async()=>{
+  const p=await (await br.newContext({viewport:{width:1440,height:900}})).newPage();await p.goto(B+'/',{waitUntil:'networkidle'});
+  assert.equal(await p.locator('.sg-notice').isVisible(),true);
+  const form='https://docs.google.com/forms/d/1FUva9d7PxhT_SjT_IoJ_9QYQxk0Krh-XTx4yBn5yl64/viewform';
+  assert.equal(await p.getAttribute('.sg-notice .wp-block-button__link','href'),form);assert.equal(await p.getAttribute('.sg-notice .wp-block-button__link','target'),'_blank');
+  await p.click('header .wp-block-buttons a');await p.waitForURL('**/入園募集/**');assert.equal(await p.getAttribute('.sg-enroll .wp-block-button__link','href'),form);
+  assert.equal(await p.getAttribute('.sg-enroll a[href^=tel]','href'),'tel:+14258697651');});
