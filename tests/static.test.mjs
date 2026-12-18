@@ -1,6 +1,6 @@
 // Static/integration checks on dist/ : links, anchors, assets, SEO, no WordPress leftovers.
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'fs'; import path from 'path';
-const D='dist', pages=JSON.parse(fs.readFileSync('site/pages.json','utf8')), nav=JSON.parse(fs.readFileSync('site/nav.json','utf8'));
+const D='dist', allPages=JSON.parse(fs.readFileSync('site/pages.json','utf8')), pages=Object.fromEntries(Object.entries(allPages).filter(([k,v])=>!v.noindex)), nav=JSON.parse(fs.readFileSync('site/nav.json','utf8'));
 const file=r=>path.join(D,decodeURIComponent(r),r.endsWith('/')?'index.html':'');
 const html=n=>fs.readFileSync(file(pages[n].route),'utf8');
 const ids=h=>new Set([...h.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]));
@@ -18,7 +18,7 @@ test('menu matches nav.json order and labels',()=>{
 test('every internal link resolves, and every #anchor exists on target page',()=>{
   for(const n in pages){const h=html(n);
     for(const m of h.matchAll(/href="([^"]+)"/g)){const u=m[1];
-      if(/^(mailto:|tel:|https?:|#)/.test(u)||u.startsWith('/css/')||u.startsWith('/images/')||u.startsWith('/js/')) continue;
+      if(/^(mailto:|tel:|https?:|#)/.test(u)||u.startsWith('/icons/')||u==='/manifest.webmanifest'||u.startsWith('/css/')||u.startsWith('/images/')||u.startsWith('/js/')) continue;
       const [p,a]=u.split('#'); const f=file(p.endsWith('/')?p:p+'/'); assert.ok(fs.existsSync(f),`${n}: ${u} -> missing page`);
       if(a) assert.ok(ids(fs.readFileSync(f,'utf8')).has(a),`${n}: ${u} -> missing anchor #${a}`);}
     for(const m of h.matchAll(/href="#([^"]+)"/g)) assert.ok(ids(h).has(m[1]),`${n}: local anchor #${m[1]}`);}
@@ -48,3 +48,18 @@ test('vercel.json: legacy ?page_id redirects cover all six pages, build settings
   for(const d of Object.values(map)) assert.ok(fs.existsSync(file(d)),d);
 });
 test('og:image of every page exists locally',()=>{for(const n in pages){const m=html(n).match(/og:image" content="https:\/\/suginokoschool\.com(\/images\/[^"]+)/);if(m)assert.ok(fs.existsSync(D+decodeURIComponent(m[1])),n+' '+m[1]);}});
+
+test('SEO: unique titles & descriptions, one h1, JSON-LD valid, verification meta, noindex 404, icons+manifest',()=>{
+  const titles=new Set(),descs=new Set();
+  for(const n in pages){const h=html(n);const t=h.match(/<title>(.*?)<\/title>/)[1],d=h.match(/name="description" content="([^"]*)"/)[1];
+    assert.ok(!titles.has(t)&&!descs.has(d),n+' duplicate');titles.add(t);descs.add(d);
+    assert.ok(t.length<=75&&d.length>=40&&d.length<=200,`${n} lengths ${t.length}/${d.length}`);
+    assert.equal((h.match(/<h1[\s>]/g)||[]).length,1,n+' h1 count');
+    const ld=JSON.parse(h.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);const types=ld['@graph'].map(x=>JSON.stringify(x['@type']));
+    assert.ok(types.some(x=>x.includes('ChildCare'))&&types.some(x=>x.includes('WebSite')),n+' ld types');
+    assert.ok(h.includes('google-site-verification')&&h.includes('og:locale" content="ja_JP"')&&h.includes('twitter:image'),n);
+    assert.match(h,/<meta name="robots" content="index, follow/);}
+  assert.match(fs.readFileSync(D+'/404.html','utf8'),/noindex/);
+  for(const f of ['icons/icon-32.png','icons/icon-192.png','icons/icon-512.png','icons/icon-180.png','manifest.webmanifest'])assert.ok(fs.existsSync(D+'/'+f),f);
+  const ld=JSON.parse(html('home').match(/ld\+json">(.*?)<\/script>/s)[1])['@graph'][0];assert.equal(ld.telephone,'+1-425-869-7651');assert.equal(ld.address.postalCode,'98052');
+});
