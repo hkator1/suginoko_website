@@ -61,7 +61,8 @@ ${isHome?`<link rel="preload" as="image" href="${hero.match(/src="([^"]+)"/)[1]}
 <link rel="stylesheet" href="/css/wp-a.css?v=${ver}">
 <link rel="stylesheet" href="/css/page-${m.cssFrom||name}.css?v=${ver}">
 <link rel="stylesheet" href="/css/wp-b.css?v=${ver}">
-<link rel="stylesheet" href="/css/site.css?v=${ver}">`;
+<link rel="stylesheet" href="/css/site.css?v=${ver}">${m.extraCss?`
+<link rel="stylesheet" href="/css/${m.extraCss}.css?v=${ver}">`:''}`;
   const html=`<!DOCTYPE html>
 <html lang="ja">
 <head>
