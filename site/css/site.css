@@ -97,3 +97,10 @@ header .wp-block-buttons .wp-block-button__link { white-space: nowrap; }
   .sg-notice .wp-block-button__link { display: block; text-align: center; }
   .sg-notice__contact { flex-basis: 100%; }
 }
+/* Enrollment page: flyer is the whole section */
+.sg-enroll { max-width: 900px; }
+.sg-enroll__flyer { max-width: 900px; margin: 0 auto 20px; }
+.sg-enroll__flyer img { border-radius: 12px; }
+.sg-enroll__actions { text-align: center; }
+.sg-enroll__actions p { margin: 14px 0 0; }
+.sg-enroll__actions a:not(.wp-block-button__link) { color: #2c83c7; font-weight: 600; }
