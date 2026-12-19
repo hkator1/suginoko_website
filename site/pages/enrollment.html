@@ -5,11 +5,11 @@
   Layout + colours live in site/css/enrollment.css (colour variables at the top).
   Photos: site/images/enrollment/. Form link: enrollmentFormUrl in site.json.
 -->
-<article class="sgf">
+<div class="sgf-wrap"><article class="sgf">
 <header class="sgf-head">
-<img class="sgf-logo" src="/images/enrollment/flyer-logo.png" alt="すぎのこスクール" width="521" height="196">
+<img class="sgf-logo" src="/images/enrollment/logo.png" alt="すぎのこスクール" width="960" height="329">
 <p class="sgf-year">{{enrollYear}}</p>
-<img class="sgf-balloons" src="/images/enrollment/balloons.png" alt="" width="339" height="416" aria-hidden="true">
+<img class="sgf-balloons" src="/images/enrollment/balloons.png" alt="" width="645" height="664" aria-hidden="true">
 <h1 class="sgf-title"><span class="sgf-title__em">幼稚部</span> <span class="sgf-title__main">新入園申込み受付 募集要項</span></h1>
 <p class="sgf-lead">すぎのこスクール幼稚部では、2027年度の年少クラス新入園児を以下の要領で募集いたします。</p>
 </header>
@@ -25,7 +25,7 @@
 <h2 id="sgf-h-period" class="sgf-card__title">申込期間</h2>
 <p class="sgf-card__text"><span class="sgf-nw">{{enrollOpen}} ～</span><br>{{enrollClose}}まで</p>
 </section>
-<figure class="sgf-photo"><img src="/images/enrollment/flyer-children-slide.jpg" alt="すべり台の上で笑顔で並ぶすぎのこスクールの子どもたち" width="1088" height="619" decoding="async"></figure>
+<figure class="sgf-photo"><img src="/images/enrollment/photo-slide.jpg" alt="すべり台の上で笑顔で並ぶすぎのこスクールの子どもたち" width="2048" height="1536" decoding="async"></figure>
 </div>
 
 <section class="sgf-card sgf-card--apply" aria-labelledby="sgf-h-apply">
@@ -35,13 +35,13 @@
 <p class="sgf-card__text">すぎのこスクールホームページに掲載の申込リンク<span class="sgf-qr-ref">、または右記QRコード</span>よりお申込フォームへアクセスのうえ、お手続きください。</p>
 <div class="sgf-apply__cta"><a class="sgf-button" href="{{enrollmentFormUrl}}" target="_blank" rel="noopener">お申込みフォームへ</a></div>
 </div>
-<a class="sgf-qr" href="{{enrollmentFormUrl}}" target="_blank" rel="noopener" aria-label="お申込みフォーム（QRコード）"><img src="/images/enrollment/form-qr.png" alt="お申込みフォームへのQRコード" width="382" height="380" loading="lazy"></a>
+<a class="sgf-qr" tabindex="-1" href="{{enrollmentFormUrl}}" target="_blank" rel="noopener" aria-label="お申込みフォーム（QRコード）"><img src="/images/enrollment/form-qr.png" alt="お申込みフォームへのQRコード" width="200" height="200" loading="lazy"></a>
 </section>
 
 <ul class="sgf-circles" aria-label="園での子どもたちの様子">
-<li class="sgf-circle sgf-circle--1"><img src="/images/enrollment/flyer-circle-1.jpg" alt="浴衣を着て神輿を運ぶ子どもたち" width="634" height="636" loading="lazy" decoding="async"></li>
-<li class="sgf-circle sgf-circle--2"><img src="/images/enrollment/flyer-circle-2.jpg" alt="舞台で踊る子どもたち" width="595" height="599" loading="lazy" decoding="async"></li>
-<li class="sgf-circle sgf-circle--3"><img src="/images/enrollment/flyer-circle-3.jpg" alt="教室で笑顔で勉強する女の子" width="636" height="634" loading="lazy" decoding="async"></li>
+<li class="sgf-circle sgf-circle--1"><img src="/images/enrollment/circle-1.jpg" alt="浴衣を着て神輿を運ぶ子どもたち" width="1362" height="2048" loading="lazy" decoding="async"></li>
+<li class="sgf-circle sgf-circle--2"><img src="/images/enrollment/circle-2.jpg" alt="舞台で踊る子どもたち" width="2048" height="1365" loading="lazy" decoding="async"></li>
+<li class="sgf-circle sgf-circle--3"><img src="/images/enrollment/circle-3.jpg" alt="教室で笑顔で勉強する女の子" width="2048" height="1537" loading="lazy" decoding="async"></li>
 </ul>
 
 <section class="sgf-card sgf-card--notify" aria-labelledby="sgf-h-notify">
@@ -65,5 +65,5 @@
 <p class="sgf-contact__box">電話：<a href="tel:{{phoneTel}}">{{phone}}</a></p>
 </div>
 </section>
-</article>
+</article></div>
 </div></main>

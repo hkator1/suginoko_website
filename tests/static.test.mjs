@@ -63,3 +63,10 @@ test('SEO: unique titles & descriptions, one h1, JSON-LD valid, verification met
   for(const f of ['icons/icon-32.png','icons/icon-192.png','icons/icon-512.png','icons/icon-180.png','manifest.webmanifest'])assert.ok(fs.existsSync(D+'/'+f),f);
   const ld=JSON.parse(html('home').match(/ld\+json">(.*?)<\/script>/s)[1])['@graph'][0];assert.equal(ld.telephone,'+1-425-869-7651');assert.equal(ld.address.postalCode,'98052');
 });
+test('enrollment page content comes from site.json (edit a key → page changes) and nothing is unresolved anywhere in dist',()=>{
+  const cfg=JSON.parse(fs.readFileSync('site/site.json','utf8')), h=html('enrollment');
+  for(const k of ['enrollAge','enrollOpen','enrollClose','enrollNotify','enrollHours','enrollFee','enrollYear'])assert.ok(h.includes(cfg[k].replace(/&/g,'&amp;')),k+' missing from page');
+  const walk=d=>fs.readdirSync(d,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(d+'/'+e.name):[d+'/'+e.name]);
+  for(const f of walk(D).filter(f=>/\.(html|xml|webmanifest|txt)$/.test(f)))assert.ok(!/\{\{\w+\}\}/.test(fs.readFileSync(f,'utf8')),'unresolved placeholder in '+f);
+  assert.ok(!/<img[^>]+(flyer\.|\.pdf)/i.test(h)&&!/\.pdf/i.test(h),'no PDF/flyer image on the enrollment page');
+});

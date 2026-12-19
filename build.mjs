@@ -3,8 +3,8 @@ import fs from 'fs'; import path from 'path';
 const S='site', D='dist', SITE='https://suginokoschool.com';
 const rd=f=>fs.readFileSync(path.join(S,f),'utf8');
 const esc=s=>s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
-const cfg=JSON.parse(rd('site.json')); const sub=s=>s.replace(/\{\{(\w+)\}\}/g,(m,k)=>k in cfg?cfg[k]:m);
-const pages=JSON.parse(sub(rd('pages.json'))), nav=JSON.parse(rd('nav.json'));
+const cfg=JSON.parse(rd('site.json')); const subRaw=s=>s.replace(/\{\{(\w+)\}\}/g,(m,k)=>k in cfg?String(cfg[k]):m); const sub=s=>s.replace(/\{\{(\w+)\}\}/g,(m,k)=>k in cfg?esc(String(cfg[k])):m);
+const deep=o=>typeof o==='string'?subRaw(o):Array.isArray(o)?o.map(deep):o&&typeof o==='object'?Object.fromEntries(Object.entries(o).map(([k,v])=>[k,deep(v)])):o; const pages=deep(JSON.parse(rd('pages.json'))), nav=JSON.parse(rd('nav.json'));
 const chev='<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true" focusable="false"><path d="M1.50002 4L6.00002 8L10.5 4" stroke-width="1.5"></path></svg>';
 const item=(i,cur)=>{
   const a=`<a class="wp-block-navigation-item__content" href="${esc(i.href)}"><span class="wp-block-navigation-item__label">${i.label}</span></a>`;
