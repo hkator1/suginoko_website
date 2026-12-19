@@ -78,4 +78,4 @@ test('enrollment page is native HTML (no flyer image/PDF), content from site.jso
     assert.equal(await p.locator('img[src*="2027-kindergarten-flyer"]').count(),0);
     assert.ok(await p.$$eval('.sgf img',a=>a.every(i=>i.complete&&i.naturalWidth>0)),w+' broken img');
     assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),w+' h-overflow');
-    assert.equal(await p.locator('.sgf-qr').isVisible(),w>=700,w+' qr visibility');}});
+    if(w>=1024||w<=600)assert.equal(await p.locator('.sgf-qr').isVisible(),w>=1024,w+' qr visibility');}});

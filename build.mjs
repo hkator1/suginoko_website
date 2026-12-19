@@ -4,7 +4,7 @@ const S='site', D='dist', SITE='https://suginokoschool.com';
 const rd=f=>fs.readFileSync(path.join(S,f),'utf8');
 const esc=s=>s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
 const cfg=JSON.parse(rd('site.json')); const sub=s=>s.replace(/\{\{(\w+)\}\}/g,(m,k)=>k in cfg?cfg[k]:m);
-const pages=JSON.parse(rd('pages.json')), nav=JSON.parse(rd('nav.json'));
+const pages=JSON.parse(sub(rd('pages.json'))), nav=JSON.parse(rd('nav.json'));
 const chev='<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true" focusable="false"><path d="M1.50002 4L6.00002 8L10.5 4" stroke-width="1.5"></path></svg>';
 const item=(i,cur)=>{
   const a=`<a class="wp-block-navigation-item__content" href="${esc(i.href)}"><span class="wp-block-navigation-item__label">${i.label}</span></a>`;
@@ -61,8 +61,8 @@ ${isHome?`<link rel="preload" as="image" href="${hero.match(/src="([^"]+)"/)[1]}
 <link rel="stylesheet" href="/css/wp-a.css?v=${ver}">
 <link rel="stylesheet" href="/css/page-${m.cssFrom||name}.css?v=${ver}">
 <link rel="stylesheet" href="/css/wp-b.css?v=${ver}">
-<link rel="stylesheet" href="/css/site.css?v=${ver}">${m.extraCss?`
-<link rel="stylesheet" href="/css/${m.extraCss}.css?v=${ver}">`:''}`;
+<link rel="stylesheet" href="/css/site.css?v=${ver}">${(m.extraCss||'').split(',').filter(Boolean).map(c=>`
+<link rel="stylesheet" href="/css/${c.trim()}.css?v=${ver}">`).join('')}`;
   const html=`<!DOCTYPE html>
 <html lang="ja">
 <head>

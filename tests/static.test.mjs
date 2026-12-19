@@ -1,6 +1,6 @@
 // Static/integration checks on dist/ : links, anchors, assets, SEO, no WordPress leftovers.
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'fs'; import path from 'path';
-const D='dist', allPages=JSON.parse(fs.readFileSync('site/pages.json','utf8')), pages=Object.fromEntries(Object.entries(allPages).filter(([k,v])=>!v.noindex)), nav=JSON.parse(fs.readFileSync('site/nav.json','utf8'));
+const D='dist', allPages=JSON.parse(fs.readFileSync('site/pages.json','utf8').replace(/\{\{(\w+)\}\}/g,(m,k)=>JSON.parse(fs.readFileSync('site/site.json','utf8'))[k]??m)), pages=Object.fromEntries(Object.entries(allPages).filter(([k,v])=>!v.noindex)), nav=JSON.parse(fs.readFileSync('site/nav.json','utf8'));
 const file=r=>path.join(D,decodeURIComponent(r),r.endsWith('/')?'index.html':'');
 const html=n=>fs.readFileSync(file(pages[n].route),'utf8');
 const ids=h=>new Set([...h.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]));
