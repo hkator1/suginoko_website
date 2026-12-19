@@ -62,13 +62,20 @@ test('2027 enrollment: header CTA → page; form link opens Google Form (new tab
   assert.equal(await p.locator('.sg-notice').isVisible(),true);
   const form='https://docs.google.com/forms/d/1FUva9d7PxhT_SjT_IoJ_9QYQxk0Krh-XTx4yBn5yl64/viewform';
   assert.equal(await p.getAttribute('.sg-notice .wp-block-button__link','href'),form);assert.equal(await p.getAttribute('.sg-notice .wp-block-button__link','target'),'_blank');
-  await p.click('header .wp-block-buttons a');await p.waitForURL('**/入園募集/**');assert.equal(await p.getAttribute('.sg-enroll .wp-block-button__link','href'),form);
-  assert.equal(await p.getAttribute('.sg-enroll a[href^=tel]','href'),'tel:+14258697651');});
+  await p.click('header .wp-block-buttons a');await p.waitForURL('**/入園募集/**');assert.equal(await p.getAttribute('.sgf-button','href'),form);assert.equal(await p.getAttribute('.sgf-qr','href'),form);
+  assert.equal(await p.getAttribute('.sgf a[href^=tel]','href'),'tel:+14258697651');});
 test('mobile hamburger contains the 2027 enrollment link; desktop menu does not duplicate it',async()=>{
   const m=await (await br.newContext({viewport:{width:390,height:800}})).newPage();await m.goto(B+'/');
   await m.click('.wp-block-navigation__responsive-container-open');await m.click('.wp-block-navigation__responsive-container-content >> text=2027年度 入園募集');await m.waitForURL('**/入園募集/**');
   const d=await (await br.newContext({viewport:{width:1440,height:900}})).newPage();await d.goto(B+'/');
   assert.equal(await d.locator('.wp-block-navigation__container >> text=2027年度 入園募集').isVisible(),false);});
-test('enrollment page: flyer image loads and opens in lightbox',async()=>{
-  const p=await (await br.newContext({viewport:{width:1440,height:900}})).newPage();await p.goto(B+'/入園募集/',{waitUntil:'networkidle'});
-  assert.ok(await p.$eval('.sg-enroll__flyer img',i=>i.complete&&i.naturalWidth>0));await p.click('.sg-enroll__flyer a');assert.equal(await p.locator('.sg-lightbox').isVisible(),true);});
+test('enrollment page is native HTML (no flyer image/PDF), content from site.json, all images load, no overflow',async()=>{
+  for(const w of [1440,768,390,320]){
+    const p=await (await br.newContext({viewport:{width:w,height:900}})).newPage();await p.goto(B+'/入園募集/',{waitUntil:'networkidle'});
+    await p.evaluate(()=>document.querySelectorAll('img[loading=lazy]').forEach(i=>i.loading='eager'));await p.waitForTimeout(800);
+    assert.equal(await p.locator('.sgf-card').count(),4);assert.equal(await p.locator('.sgf h1').count(),1);
+    const t=await p.innerText('.sgf');for(const x of ['2027年8月31日','10:00','2027年1月26日','1月29日','午前8時45分','＄200','425-869-7651','contact@suginokoschool.com'])assert.ok(t.includes(x),w+' missing '+x);
+    assert.equal(await p.locator('img[src*="2027-kindergarten-flyer"]').count(),0);
+    assert.ok(await p.$$eval('.sgf img',a=>a.every(i=>i.complete&&i.naturalWidth>0)),w+' broken img');
+    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),w+' h-overflow');
+    if(w>=1024||w<=600)assert.equal(await p.locator('.sgf-qr').isVisible(),w>=1024,w+' qr visibility');}});

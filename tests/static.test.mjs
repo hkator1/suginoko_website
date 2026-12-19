@@ -1,6 +1,6 @@
 // Static/integration checks on dist/ : links, anchors, assets, SEO, no WordPress leftovers.
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'fs'; import path from 'path';
-const D='dist', allPages=JSON.parse(fs.readFileSync('site/pages.json','utf8')), pages=Object.fromEntries(Object.entries(allPages).filter(([k,v])=>!v.noindex)), nav=JSON.parse(fs.readFileSync('site/nav.json','utf8'));
+const D='dist', allPages=JSON.parse(fs.readFileSync('site/pages.json','utf8').replace(/\{\{(\w+)\}\}/g,(m,k)=>JSON.parse(fs.readFileSync('site/site.json','utf8'))[k]??m)), pages=Object.fromEntries(Object.entries(allPages).filter(([k,v])=>!v.noindex)), nav=JSON.parse(fs.readFileSync('site/nav.json','utf8'));
 const file=r=>path.join(D,decodeURIComponent(r),r.endsWith('/')?'index.html':'');
 const html=n=>fs.readFileSync(file(pages[n].route),'utf8');
 const ids=h=>new Set([...h.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]));
@@ -38,7 +38,7 @@ test('no WordPress origin / CDN dependencies or tracking left in output',()=>{
 test('all images have alt attribute; same-origin only',()=>{
   for(const n in pages){for(const m of html(n).matchAll(/<img\b[^>]*>/g)){assert.match(m[0],/\salt="/,n+' '+m[0].slice(0,80));assert.ok(!/src="https?:/.test(m[0]),n+' remote img');}}
 });
-test('CTA (2027 enrollment) + menu mailto + contact info + enrollment form link',()=>{const h=html('home');assert.match(h,/href="mailto:contact@suginokoschool\.com"/);assert.match(h,/<a class="wp-block-button__link wp-element-button" href="\/入園募集\/">2027年度 入園募集<\/a>/);const FORM='https://docs.google.com/forms/d/1FUva9d7PxhT_SjT_IoJ_9QYQxk0Krh-XTx4yBn5yl64/viewform';assert.ok(h.includes('href="'+FORM+'"'),'form on home');assert.ok(html('enrollment').includes('href="'+FORM+'"'),'form on enrollment page');assert.ok(h.indexOf('sg-notice')>h.indexOf('wp-block-cover')&&h.indexOf('sg-notice')<h.indexOf('<main'),'notice sits between hero and main');const e=html('enrollment');assert.ok(e.includes('href="tel:+14258697651"')&&e.includes('href="mailto:contact@suginokoschool.com"'));assert.ok(!/\{\{/.test(h+e),'unresolved placeholder');for(const s of ['2027年8月31日時点で満2歳～','2027年1月5日（火）13時～1月26日（火）締切','午前8時45分～午後12時45分（給食あり）','＄200（受領後、正式に入園決定となります。）','href="mailto:contact@suginokoschool.com"','href="tel:+14258697651"'])assert.ok(h.includes(s),'home notice: '+s);for(const s of ['(425) 869-7651','8460 160th Ave. NE Redmond, WA 98052','contact@suginokoschool.com','午前8時から午後6時'])assert.ok(h.includes(s),s);});
+test('CTA (2027 enrollment) + menu mailto + contact info + enrollment form link',()=>{const h=html('home');assert.match(h,/href="mailto:contact@suginokoschool\.com"/);assert.match(h,/<a class="wp-block-button__link wp-element-button" href="\/入園募集\/">2027年度 入園募集<\/a>/);const FORM='https://docs.google.com/forms/d/1FUva9d7PxhT_SjT_IoJ_9QYQxk0Krh-XTx4yBn5yl64/viewform';assert.ok(h.includes('href="'+FORM+'"'),'form on home');assert.ok(html('enrollment').includes('href="'+FORM+'"'),'form on enrollment page');assert.ok(h.indexOf('sg-notice')>h.indexOf('wp-block-cover')&&h.indexOf('sg-notice')<h.indexOf('<main'),'notice sits between hero and main');const e=html('enrollment');assert.ok(e.includes('href="tel:+14258697651"')&&e.includes('href="mailto:contact@suginokoschool.com"'));assert.ok(!/\{\{/.test(h+e),'unresolved placeholder');for(const s of ['2027年8月31日時点で満2歳～','2027年1月5日（火）10時～1月26日（火）締切','午前8時45分～午後12時45分（給食あり）','＄200（受領後、正式に入園決定となります。）','href="mailto:contact@suginokoschool.com"','href="tel:+14258697651"'])assert.ok(h.includes(s),'home notice: '+s);for(const s of ['(425) 869-7651','8460 160th Ave. NE Redmond, WA 98052','contact@suginokoschool.com','午前8時から午後6時'])assert.ok(h.includes(s),s);});
 test('sitemap + robots',()=>{const s=fs.readFileSync(D+'/sitemap.xml','utf8');for(const p of Object.values(pages))assert.ok(s.includes('https://suginokoschool.com'+p.route));assert.ok(!s.includes('hello-world'));assert.match(fs.readFileSync(D+'/robots.txt','utf8'),/Sitemap:/);});
 test('single h1-less structure sanity: main landmark + skip link target',()=>{for(const n in pages){const h=html(n);assert.match(h,/<main id="wp--skip-link--target"/);assert.match(h,/href="#wp--skip-link--target"/);}});
 test('vercel.json: legacy ?page_id redirects cover all six pages, build settings',()=>{
@@ -62,4 +62,11 @@ test('SEO: unique titles & descriptions, one h1, JSON-LD valid, verification met
   assert.match(fs.readFileSync(D+'/404.html','utf8'),/noindex/);
   for(const f of ['icons/icon-32.png','icons/icon-192.png','icons/icon-512.png','icons/icon-180.png','manifest.webmanifest'])assert.ok(fs.existsSync(D+'/'+f),f);
   const ld=JSON.parse(html('home').match(/ld\+json">(.*?)<\/script>/s)[1])['@graph'][0];assert.equal(ld.telephone,'+1-425-869-7651');assert.equal(ld.address.postalCode,'98052');
+});
+test('enrollment page content comes from site.json (edit a key → page changes) and nothing is unresolved anywhere in dist',()=>{
+  const cfg=JSON.parse(fs.readFileSync('site/site.json','utf8')), h=html('enrollment');
+  for(const k of ['enrollAge','enrollOpen','enrollClose','enrollNotify','enrollHours','enrollFee','enrollYear'])assert.ok(h.includes(cfg[k].replace(/&/g,'&amp;')),k+' missing from page');
+  const walk=d=>fs.readdirSync(d,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(d+'/'+e.name):[d+'/'+e.name]);
+  for(const f of walk(D).filter(f=>/\.(html|xml|webmanifest|txt)$/.test(f)))assert.ok(!/\{\{\w+\}\}/.test(fs.readFileSync(f,'utf8')),'unresolved placeholder in '+f);
+  assert.ok(!/<img[^>]+(flyer\.|\.pdf)/i.test(h)&&!/\.pdf/i.test(h),'no PDF/flyer image on the enrollment page');
 });
