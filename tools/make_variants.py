@@ -18,7 +18,8 @@ for src in sorted(srcs):
     ent={'w':w,'h':h,'v':[]}
     if size>=MIN_BYTES and not p.lower().endswith(('.gif','.svg')):
         for W in WIDTHS:
-            if W>=w*0.8: continue  # near-original width: the original itself serves that slot
+            if W>=w: continue
+            if W>=w*0.8 and size<400_000: continue  # light original already serves that slot
             rel=src[len('/images/'):]; base=os.path.splitext(rel)[0]
             dst=f'{OUT}/{base}.w{W}.webp'
             if not os.path.exists(dst) or os.path.getmtime(dst)<os.path.getmtime(p):
