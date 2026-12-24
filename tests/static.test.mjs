@@ -70,3 +70,4 @@ test('enrollment page content comes from site.json (edit a key → page changes)
   for(const f of walk(D).filter(f=>/\.(html|xml|webmanifest|txt)$/.test(f)))assert.ok(!/\{\{\w+\}\}/.test(fs.readFileSync(f,'utf8')),'unresolved placeholder in '+f);
   assert.ok(!/<img[^>]+(flyer\.|\.pdf)/i.test(h)&&!/\.pdf/i.test(h),'no PDF/flyer image on the enrollment page');
 });
+test('analytics script is on every page exactly once',()=>{for(const n in pages)assert.equal((html(n).match(/\/js\/analytics\.js\?v=/g)||[]).length,1,n);});

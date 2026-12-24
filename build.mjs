@@ -75,6 +75,7 @@ ${isHome?notice:''}${withH1(sub(rd(`pages/${name}.html`)),m)}
 ${footer}
 </div>
 <script src="/js/site.js?v=${ver}" defer></script>
+<script src="/js/analytics.js?v=${ver}" defer></script>
 </body>
 </html>
 `;
