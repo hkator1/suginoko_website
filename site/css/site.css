@@ -88,3 +88,7 @@ main h1, main h2, main h3, .sg-notice__title { text-wrap: balance; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .sg-notice__pill { background: #e08a1e !important; color: #fff !important; }
 }
+
+/* A11y: larger tap area for dropdown arrows (visual size unchanged) */
+header .wp-block-navigation__submenu-icon { position: relative; }
+header .wp-block-navigation__submenu-icon::after { content: ""; position: absolute; inset: -8px; }

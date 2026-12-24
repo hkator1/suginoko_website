@@ -37,3 +37,9 @@ Run `npm test` (31 tests) and `npm run serve` to test locally. Re-generate image
 - Full image re-compression of originals (repo has 41 files > 1 MB; originals are still shipped for the lightbox).
 - English summary page, FAQ/tuition page, per-photo hand-written alt text.
 - Cross-browser testing: Firefox/WebKit could not run under the installed Playwright; test Safari/iPhone manually.
+
+## Accessibility audit (axe) — added after the last report
+Fixed locally (invisible): skip link and menu dialog now in Japanese; dropdown-arrow tap area enlarged.
+**Not changed (visible colour/markup changes — need your review):**
+- Colour contrast below WCAG AA: header CTA blue (#4b90ab, 3.5:1), green labels/buttons (#4d8c5e, ~3.9:1), orange notice pill (2.7:1), Maps button (2.8:1), class headings. Fix = slightly darker blue (~#2f6f8c) and green (~#3a7a4c).
+- Schedule tables on 園での生活 lack header cells; nested `<header>` elements (template); mobile menu focus trap; heading order (see item 7 above).
