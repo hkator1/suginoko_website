@@ -191,3 +191,11 @@ Backlinks that matter for a local school are relevant *and* local. Target 15–2
 
 ---
 *Sources used in this research:* [Whitespark Local Search Ranking Factors](https://whitespark.ca/local-search-ranking-factors/), [BrightLocal Google local algorithm](https://www.brightlocal.com/research/google-local-algorithm/), [Uberall local ranking factors](https://uberall.com/en-gb/resources/blog/the-most-important-local-search-ranking-factors-you-need-to-know-now), [Vida preschool SEO guide](https://vida.io/blog/preschool-seo-company), [Youmaga town info](https://www.youmaga.com/town-info/en/4202), [MapQuest Suginoko listing](https://mapquest.com/us/washington/suginoko-preschool-24330845), [childcarecenter.us listing](https://childcarecenter.us/provider_detail/suginoko_horizons_childcare_bellevue_wa), [WA DCYF licensing](https://dcyf.wa.gov/services/early-learning-providers/operating-licensed-child-care). Competitor and listing details come from web-search snippets and may be outdated; verify before acting. Vendor SEO claims are opinion; Whitespark/BrightLocal are expert surveys, not Google statements.
+
+---
+
+## 10. Old domain suginoko.com (checked 2026-12-24)
+- Still registered (created 2008, paid through 2028-08-07, registrar Dynadot) but now on Afternic nameservers and serving a live page — i.e. owned by someone else, likely listed for sale. Wayback Machine has snapshots of the old site (e.g. 2025-11-07).
+- **Best option:** buy it back (check the Afternic/Dynadot listing), then 301-redirect `suginoko.com` and `www.suginoko.com` to `https://suginokoschool.com/` to pass old link value.
+- **If not obtainable:** find pages that linked to suginoko.com (Wayback, Common Crawl, Ahrefs Webmaster Tools) and ask those sites to update links to suginokoschool.com. Prioritise Japanese community sites, directories, press.
+- Do not use look-alike domains as a substitute.
