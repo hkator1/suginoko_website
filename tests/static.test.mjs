@@ -44,7 +44,7 @@ test('single h1-less structure sanity: main landmark + skip link target',()=>{fo
 test('vercel.json: legacy ?page_id redirects cover all six pages, build settings',()=>{
   const v=JSON.parse(fs.readFileSync('vercel.json','utf8')); assert.equal(v.outputDirectory,'dist'); assert.equal(v.buildCommand,'node build.mjs');
   const map=Object.fromEntries(v.redirects.filter(r=>r.has).map(r=>[r.has[0].value,r.destination]));
-  assert.deepEqual(map,{4:'/',10:'/news/',59:'/園での生活/',179:'/年間行事/',1088:'/給食/',1454:'/園について/'});
+  assert.equal(map[4],undefined,'page_id=4 must not redirect (/ -> / loops); home serves directly'); assert.deepEqual(map,{10:'/news/',59:'/園での生活/',179:'/年間行事/',1088:'/給食/',1454:'/園について/'});
   for(const d of Object.values(map)) assert.ok(fs.existsSync(file(d)),d);
 });
 test('og:image of every page exists locally',()=>{for(const n in pages){const m=html(n).match(/og:image" content="https:\/\/suginokoschool\.com(\/images\/[^"]+)/);if(m)assert.ok(fs.existsSync(D+decodeURIComponent(m[1])),n+' '+m[1]);}});

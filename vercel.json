@@ -11,18 +11,6 @@
         {
           "type": "query",
           "key": "page_id",
-          "value": "4"
-        }
-      ],
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/",
-      "has": [
-        {
-          "type": "query",
-          "key": "page_id",
           "value": "10"
         }
       ],
