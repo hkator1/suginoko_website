@@ -47,9 +47,21 @@ html.sg-lb-open { overflow: hidden; }
 /* Header UX (tablet/mobile): keep the CTA on one line, compact the menu so it never stacks vertically. */
 header .wp-block-buttons .wp-block-button__link { white-space: nowrap; }
 @media (min-width: 600px) and (max-width: 1100px) {
-  header .wp-block-navigation__container { gap: 4px 18px; }
+  header .wp-block-navigation__container { gap: 4px 18px; flex-wrap: nowrap; }
   header .wp-block-navigation-item__content { font-size: 15px; white-space: nowrap; }
   header .wp-block-buttons .wp-block-button__link { font-size: 15px; padding: 8px 14px !important; }
+}
+/* 600-739px: not enough room for the full menu + CTA -> use the hamburger there too (same markup/behaviour as <600px) */
+@media (min-width: 600px) and (max-width: 739px) {
+  header .wp-block-navigation__responsive-container-open:not(.always-shown) { display: flex !important; }
+  header .wp-block-navigation__responsive-container:not(.hidden-by-default):not(.is-menu-open) { display: none !important; }
+}
+@media (min-width: 600px) and (max-width: 940px) {
+  header .wp-block-navigation__container { gap: 4px 10px; }
+  header .wp-block-navigation-item__content { font-size: 13.5px; }
+  header .wp-block-buttons .wp-block-button__link { font-size: 13.5px; padding: 7px 10px !important; }
+  header .wp-block-site-logo img, header .custom-logo { max-width: 96px !important; height: auto !important; }
+  header > .wp-block-group, header .wp-block-group.alignfull { padding-left: 12px !important; padding-right: 12px !important; }
 }
 @media (max-width: 599px) {
   header .wp-block-buttons .wp-block-button__link { font-size: 14px; padding: 8px 12px !important; line-height: 1.3; }
@@ -65,4 +77,14 @@ header .wp-block-buttons .wp-block-button__link { white-space: nowrap; }
   .sg-notice__btn { width: 100%; }
   .sg-notice .wp-block-button__link { display: block; text-align: center; }
   .sg-notice__contact { flex-basis: 100%; }
+}
+
+/* Typography polish: phrase-aware Japanese line breaks, balanced headings */
+main, .sg-notice { word-break: auto-phrase; }
+main h1, main h2, main h3, .sg-notice__title { text-wrap: balance; }
+/* Print: drop chrome, keep colours of badges/buttons */
+@media print {
+  header, .sg-lightbox, .wp-block-jetpack-map, .suginoko-marquee, #suginoko-track { display: none !important; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .sg-notice__pill { background: #e08a1e !important; color: #fff !important; }
 }
