@@ -13,7 +13,19 @@ const item=(i,cur)=>{
 };
 const navHtml=`<nav class="is-responsive order-1 md:order-0 wp-block-navigation is-layout-flex wp-block-navigation-is-layout-flex" aria-label="Header Navigation"><button aria-haspopup="dialog" aria-label="Open menu" class="wp-block-navigation__responsive-container-open"><svg width="24" height="24" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7.5h16v1.5H4z"></path><path d="M4 15h16v1.5H4z"></path></svg></button><div class="wp-block-navigation__responsive-container" id="modal-1" tabindex="-1"><div class="wp-block-navigation__responsive-close" tabindex="-1"><div class="wp-block-navigation__responsive-dialog" aria-label="Menu"><button aria-label="Close menu" class="wp-block-navigation__responsive-container-close"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="m13.06 12 6.47-6.47-1.06-1.06L12 10.94 5.53 4.47 4.47 5.53 10.94 12l-6.47 6.47 1.06 1.06L12 13.06l6.47 6.47 1.06-1.06L13.06 12Z"></path></svg></button><div class="wp-block-navigation__responsive-container-content" id="modal-1-content"><ul class="wp-block-navigation__container is-responsive order-1 md:order-0 wp-block-navigation">${nav.items.map(i=>item(i)).join('')}</ul></div></div></div></div></nav>`;
 const header=rd('partials/header.html').replace('{{nav}}',navHtml).replaceAll('{{cta_href}}',nav.cta.href).replaceAll('{{cta_label}}',nav.cta.label);
-const hero=rd('partials/hero.html'), footer=rd('partials/footer.html'), notice=sub(rd('partials/enrollment-notice.html'));
+
+// --- Responsive images: srcset/sizes from tools/make_variants.py + tools/measure_img_sizes.mjs, lazy-loading, width/height ---
+let MAN={},SZ={}; try{MAN=JSON.parse(rd('images/_opt/manifest.json'));SZ=JSON.parse(rd('images/_opt/sizes.json'));}catch{}
+const optImgs=(html,eager=1)=>{let n=0;return html.replace(/<img\b[^>]*>/g,tag=>{
+  n++; const src=(tag.match(/\ssrc="([^"]+)"/)||[])[1], e=src&&MAN[src]; if(!e) return tag;
+  const sl=tag.endsWith('/>'); let t=tag.replace(/\s*\/?>$/,''); const add=[];
+  if(e.v.length&&!/\ssrcset=/.test(t)){const [mw,dw]=SZ[src]||[0,0];
+    add.push(`srcset="${[...e.v.map(([w,u])=>`${u} ${w}w`),`${src} ${e.w}w`].join(', ')}"`);
+    add.push(`sizes="${mw&&dw?`(max-width: 700px) ${mw}px, ${dw}px`:'100vw'}"`);}
+  if(!/\swidth=/.test(t)&&!/\sstyle="[^"]*width/.test(t)) add.push(`width="${e.w}" height="${e.h}"`);
+  if(!/\sloading=/.test(t)) add.push(n>eager?'loading="lazy" decoding="async"':'decoding="async"');
+  return t+' '+add.join(' ')+(sl?' />':'>');});};
+const hero=optImgs(rd('partials/hero.html')), footer=rd('partials/footer.html'), notice=sub(rd('partials/enrollment-notice.html'));
 
 const ORG={"@type":["ChildCare","Preschool"],"@id":SITE+"/#organization","name":"すぎのこスクール","alternateName":"Suginoko School","url":SITE+"/","logo":SITE+"/images/2026/07/suginoko-logo-since1997-v2.png","image":SITE+"/images/2026/05/crayon_frame_photo.png","description":"ワシントン州レドモンドにある、日本語で保育をしている保育園・幼稚園。","telephone":"+"+cfg.phoneTel.replace(/^\+/,"").replace(/^1/,"1-").replace(/^1-(\d{3})(\d{3})(\d{4})$/,"1-$1-$2-$3"),"email":cfg.email,"hasMap":"https://www.google.com/maps?q=47.6779929,-122.1267607","foundingDate":"1997","address":{"@type":"PostalAddress","streetAddress":"8460 160th Ave NE","addressLocality":"Redmond","addressRegion":"WA","postalCode":"98052","addressCountry":"US"},"geo":{"@type":"GeoCoordinates","latitude":47.6779929,"longitude":-122.1267607},"areaServed":["Redmond","Bellevue","Kirkland","Seattle Eastside"],"knowsLanguage":["ja","en"]};
 const jsonld=(name,m,url,ogImg)=>{
@@ -59,7 +71,7 @@ ${ogImg?`<meta name="twitter:image" content="${ogImg}">`:''}
 <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
 <link rel="apple-touch-icon" href="/icons/icon-180.png">
-${isHome?`<link rel="preload" as="image" href="${hero.match(/src="([^"]+)"/)[1]}" fetchpriority="high">`:''}
+${isHome?`<link rel="preload" as="image" href="${hero.match(/src="([^"]+)"/)[1]}"${(hero.match(/srcset="([^"]+)"/)||[])[1]?` imagesrcset="${hero.match(/srcset="([^"]+)"/)[1]}" imagesizes="${hero.match(/sizes="([^"]+)"/)[1]}"`:''} fetchpriority="high">`:''}
 <link rel="stylesheet" href="/css/wp-a.css?v=${ver}">
 <link rel="stylesheet" href="/css/page-${m.cssFrom||name}.css?v=${ver}">
 <link rel="stylesheet" href="/css/wp-b.css?v=${ver}">
@@ -73,7 +85,7 @@ ${head}
 <body class="${m.bodyClass.replace(/\s*(jetpack-\S+|customizer-styles-applied)/g,'')}">
 <a class="skip-link screen-reader-text" id="wp-skip-link" href="#wp--skip-link--target">Skip to content</a>
 <div class="wp-site-blocks">${header}${isHome?hero:''}</header>
-${isHome?notice:''}${withH1(sub(rd(`pages/${name}.html`)),m)}
+${isHome?notice:''}${optImgs(withH1(sub(rd(`pages/${name}.html`)),m),m.eagerImages??1)}
 ${footer}
 </div>
 <script src="/js/site.js?v=${ver}" defer></script>

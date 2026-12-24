@@ -79,3 +79,10 @@ test('enrollment page is native HTML (no flyer image/PDF), content from site.jso
     assert.ok(await p.$$eval('.sgf img',a=>a.every(i=>i.complete&&i.naturalWidth>0)),w+' broken img');
     assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),w+' h-overflow');
     if(w>=1024||w<=600)assert.equal(await p.locator('.sgf-qr').isVisible(),w>=1024,w+' qr visibility');}});
+test('lightbox: Back button closes the viewer (stays on page); Esc/close also work and leave no extra history',async()=>{
+  const p=await (await br.newContext({viewport:{width:1440,height:900}})).newPage();await p.goto(B+'/年間行事/',{waitUntil:'networkidle'});
+  const url=p.url();
+  await p.click('main a[href$=".jpg"] img >> nth=0');assert.equal(await p.locator('.sg-lightbox').isVisible(),true);
+  await p.goBack();await p.waitForTimeout(200);assert.equal(await p.locator('.sg-lightbox').isVisible(),false);assert.equal(p.url(),url);
+  await p.click('main a[href$=".jpg"] img >> nth=0');await p.keyboard.press('Escape');await p.waitForTimeout(200);
+  assert.equal(await p.locator('.sg-lightbox').isVisible(),false);assert.equal(p.url(),url);});

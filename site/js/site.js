@@ -53,7 +53,7 @@
       '<button class="sg-lb-next" aria-label="Next image">&#8250;</button><div class="sg-lb-dots"></div>';
     document.body.appendChild(overlay);
     imgEl = overlay.querySelector('.sg-lb-img'); dots = overlay.querySelector('.sg-lb-dots');
-    overlay.querySelector('.sg-lb-close').onclick = close;
+    overlay.querySelector('.sg-lb-close').onclick = function () { close(); };
     overlay.querySelector('.sg-lb-prev').onclick = function () { show(idx - 1); };
     overlay.querySelector('.sg-lb-next').onclick = function () { show(idx + 1); };
     overlay.addEventListener('click', function (e) { if (e.target === overlay) close(); });
@@ -74,9 +74,11 @@
     group = g ? links.filter(function (l) { return g.contains(l); }) : [a];
     lastFocus = document.activeElement; overlay.hidden = false; document.documentElement.classList.add('sg-lb-open');
     show(group.indexOf(a)); overlay.querySelector('.sg-lb-close').focus();
+    history.pushState({ sgLb: 1 }, ''); // Back button closes the viewer instead of leaving the page
   }
-  function close() { overlay.hidden = true; document.documentElement.classList.remove('sg-lb-open'); if (lastFocus) lastFocus.focus(); }
+  function close(fromPop) { if (overlay.hidden) return; if (fromPop !== true && history.state && history.state.sgLb) { history.back(); return; } overlay.hidden = true; document.documentElement.classList.remove('sg-lb-open'); if (lastFocus) lastFocus.focus(); }
   links.forEach(function (a) { a.addEventListener('click', function (e) { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); open(a); }); });
+  window.addEventListener('popstate', function () { if (overlay && !overlay.hidden) close(true); });
   document.addEventListener('keydown', function (e) {
     if (!overlay || overlay.hidden) return;
     if (e.key === 'Escape') close(); else if (e.key === 'ArrowLeft') show(idx - 1); else if (e.key === 'ArrowRight') show(idx + 1);

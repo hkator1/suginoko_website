@@ -67,6 +67,7 @@
  "enrollment": {
   "route": "/入園募集/",
   "extraCss": "zen-maru,enrollment",
+  "eagerImages": 3,
   "title": "2027年度 幼稚部 入園募集｜申込期間 {{enrollPeriodShort}}｜すぎのこスクール",
   "description": "すぎのこスクール幼稚部 2027年度（2027-2028年）新入園申込み受付。対象：2027年8月31日時点で満2歳〜。申込期間：{{enrollPeriodFull}}。お申込みフォームはこちら。",
   "ogTitle": "2027年度 幼稚部 入園募集",
