@@ -9,6 +9,14 @@
     "compare": "node build.mjs && node tools/compare.mjs",
     "serve": "node tools/serve.mjs"
   },
-  "dependencies": { "playwright-core": "^1.50.0" },
-  "devDependencies": { "pixelmatch": "^6.0.0", "pngjs": "^7.0.0" }
+  "dependencies": {
+    "playwright-core": "^1.50.0"
+  },
+  "devDependencies": {
+    "pixelmatch": "^6.0.0",
+    "pngjs": "^7.0.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
 }

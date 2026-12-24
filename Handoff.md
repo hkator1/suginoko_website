@@ -1,3 +1,11 @@
+# Handoff — current status (2026-12-24)
+
+The original migration notes follow below (kept for history; the audit it describes is complete).
+
+**Now:** static site (see README.md) is live at https://suginokoschool.com via Vercel project `suginoko_web` (auto-deploys on push to `main`). WordPress.com is untouched. 7 pages incl. `/入園募集/`. Tests: `npm test` (30). Analytics: Vercel Web Analytics + click events. Open work and QA findings: `QA-TASKS.md`. Do not touch `docs/`, `reference/`, `private/` (another session's files).
+
+---
+
 # Suginoko School site migration — status handoff
 
 Picking this up fresh: read this whole file before doing anything. No code has been written yet. Nothing has been deployed, no DNS/WordPress/email touched. This is audit-only so far, per the owner's explicit instruction (see `/Users/haruna/Downloads/Suginoko_Claude_Migration_Pack/Suginoko_Claude_Handoff.md`, section 0): **work in plan mode, verify live vs. export, present a plan, and stop for approval before writing implementation code.**

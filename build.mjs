@@ -15,7 +15,7 @@ const navHtml=`<nav class="is-responsive order-1 md:order-0 wp-block-navigation 
 const header=rd('partials/header.html').replace('{{nav}}',navHtml).replaceAll('{{cta_href}}',nav.cta.href).replaceAll('{{cta_label}}',nav.cta.label);
 const hero=rd('partials/hero.html'), footer=rd('partials/footer.html'), notice=sub(rd('partials/enrollment-notice.html'));
 
-const ORG={"@type":["ChildCare","Preschool"],"@id":SITE+"/#organization","name":"すぎのこスクール","alternateName":"Suginoko School","url":SITE+"/","logo":SITE+"/images/2026/07/suginoko-logo-since1997-v2.png","image":SITE+"/images/2026/05/crayon_frame_photo.png","description":"ワシントン州レドモンドにある、日本語で保育をしている保育園・幼稚園。","telephone":"+1-425-869-7651","email":"contact@suginokoschool.com","foundingDate":"1997","address":{"@type":"PostalAddress","streetAddress":"8460 160th Ave NE","addressLocality":"Redmond","addressRegion":"WA","postalCode":"98052","addressCountry":"US"},"geo":{"@type":"GeoCoordinates","latitude":47.6779929,"longitude":-122.1267607},"areaServed":["Redmond","Bellevue","Kirkland","Seattle Eastside"],"knowsLanguage":["ja","en"]};
+const ORG={"@type":["ChildCare","Preschool"],"@id":SITE+"/#organization","name":"すぎのこスクール","alternateName":"Suginoko School","url":SITE+"/","logo":SITE+"/images/2026/07/suginoko-logo-since1997-v2.png","image":SITE+"/images/2026/05/crayon_frame_photo.png","description":"ワシントン州レドモンドにある、日本語で保育をしている保育園・幼稚園。","telephone":"+"+cfg.phoneTel.replace(/^\+/,"").replace(/^1/,"1-").replace(/^1-(\d{3})(\d{3})(\d{4})$/,"1-$1-$2-$3"),"email":cfg.email,"hasMap":"https://www.google.com/maps?q=47.6779929,-122.1267607","foundingDate":"1997","address":{"@type":"PostalAddress","streetAddress":"8460 160th Ave NE","addressLocality":"Redmond","addressRegion":"WA","postalCode":"98052","addressCountry":"US"},"geo":{"@type":"GeoCoordinates","latitude":47.6779929,"longitude":-122.1267607},"areaServed":["Redmond","Bellevue","Kirkland","Seattle Eastside"],"knowsLanguage":["ja","en"]};
 const jsonld=(name,m,url,ogImg)=>{
   const g=[ORG,{"@type":"WebSite","@id":SITE+"/#website","url":SITE+"/","name":"すぎのこスクール","inLanguage":"ja","publisher":{"@id":SITE+"/#organization"}},
     {"@type":"WebPage","@id":url+"#webpage","url":url,"name":m.title,"description":m.description,"inLanguage":"ja","isPartOf":{"@id":SITE+"/#website"},"about":{"@id":SITE+"/#organization"}}];
@@ -26,7 +26,9 @@ fs.rmSync(D,{recursive:true,force:true}); fs.mkdirSync(D,{recursive:true});
 fs.cpSync(path.join(S,'public'),D,{recursive:true});
 for(const d of ['css','js','images','fonts']) fs.cpSync(path.join(S,d),path.join(D,d),{recursive:true});
 const withH1=(h,m)=>(m.srH1&&!/<h1[\s>]/.test(h))?h.replace(/(<main[^>]*>)/,`$1<h1 class="screen-reader-text">${esc(m.srH1)}</h1>`):h;
-const ver=Date.now().toString(36);
+// Cache-bust token = hash of css/js contents (deterministic builds; changes only when assets change)
+import crypto from 'crypto'; import { execSync } from 'child_process';
+const ver=(()=>{const h=crypto.createHash('md5');for(const d of ['css','js'])for(const f of fs.readdirSync(path.join(S,d)).sort())h.update(f).update(fs.readFileSync(path.join(S,d,f)));return h.digest('hex').slice(0,8);})();
 const sitemap=[];
 for(const [name,m] of Object.entries(pages)){
   const isHome=name==='home';
@@ -80,11 +82,12 @@ ${footer}
 </html>
 `;
   const out=path.join(D,decodeURIComponent(m.route));
+  const left=html.match(/\{\{\w+\}\}/g); if(left) throw new Error(`Unresolved placeholder(s) ${[...new Set(left)].join(', ')} in page "${name}" — add the key to site/site.json`);
   fs.mkdirSync(out,{recursive:true}); fs.writeFileSync(path.join(out,'index.html'),html);
   if(m.noindex){fs.copyFileSync(path.join(out,'index.html'),path.join(D,'404.html'));fs.rmSync(out,{recursive:true,force:true});continue;}
   sitemap.push(url);
 }
-const today=new Date().toISOString().slice(0,10);
+const today=(()=>{try{return execSync('git log -1 --format=%cs',{stdio:['ignore','pipe','ignore']}).toString().trim()||null}catch{return null}})()||new Date().toISOString().slice(0,10);
 fs.writeFileSync(path.join(D,'manifest.webmanifest'),JSON.stringify({name:'すぎのこスクール',short_name:'すぎのこ',lang:'ja',start_url:'/',display:'standalone',background_color:'#FFFEF5',theme_color:'#ffffff',icons:[{src:'/icons/icon-192.png',sizes:'192x192',type:'image/png'},{src:'/icons/icon-512.png',sizes:'512x512',type:'image/png'}]}));
 fs.writeFileSync(path.join(D,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemap.map(u=>`<url><loc>${u}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 console.log('built',sitemap.length,'pages ->',D);

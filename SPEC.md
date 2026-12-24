@@ -1,11 +1,11 @@
 # Suginoko School website — build spec
 
-**Goal:** a 1:1 static replica of https://suginokoschool.com/ (WordPress.com, "Assembler" block theme), independent of WordPress, easy to edit, deployable to Vercel. Nothing is deployed and DNS is untouched until the owner approves.
+**Goal:** a 1:1 static replica of https://suginokoschool.com/ (WordPress.com, "Assembler" block theme), independent of WordPress, easy to edit, deployable to Vercel. **Status 2026-12-24:** deployed on Vercel and live at https://suginokoschool.com (owner switched DNS). WordPress.com site is left untouched as a fallback.
 
 ## Scope / non-goals
-- Six pages: `/`, `/園について/`, `/園での生活/`, `/年間行事/`, `/給食/`, `/news/`. Japanese copy, photos, layout, menu, CTA unchanged.
+- Seven pages: `/`, `/園について/`, `/園での生活/`, `/年間行事/`, `/給食/`, `/news/`, plus the 2027 enrollment page `/入園募集/` (native recreation of the flyer: `enrollment.html`, `enrollment.css`, self-hosted `zen-maru.css`, text from `site.json`). Japanese copy, photos, layout, menu, CTA unchanged.
 - No redesign, no rewritten copy, no new features. Deliberate differences are listed under **Known deliberate differences** and must be approved.
-- Out of scope until approved: DNS cutover, Vercel production deploy, CMS/admin tool, analytics.
+- Out of scope until approved: CMS/admin tool. Analytics: Vercel Web Analytics + click events (`site/js/analytics.js`) is now live.
 
 ## Architecture
 - `site/pages/*.html` — one editable content fragment (`<main>…</main>`) per page.
@@ -38,13 +38,13 @@
 | クラス案内 `#class` | anchor did not exist (dead) | `id="class"` at top of class page | brief: fix after confirming |
 | Gallery lightbox | Jetpack Carousel (with EXIF/comments) | simple viewer: arrows, dots, swipe, Esc | Jetpack is WP-only |
 | Reduced motion | marquee ignores it | marquee stops, scrollable | accessibility |
-| Tracking | WordPress.com stats scripts | none | not the school's own analytics |
+| Tracking | WordPress.com stats scripts | Vercel Web Analytics (cookieless) + click events | owner request 2026-12-24 |
 | Header CTA | 見学予約 (mailto) button | 2027年度 入園募集 → /入園募集/ (見学予約 stays as menu text link); also in mobile hamburger | owner request 2026-12-18 |
 | Home notice | none | 2027 enrollment notice under hero + form button | owner request |
-| New page | none | /入園募集/ (flyer + text + form) | owner request |
+| New page | none | /入園募集/ (native HTML/CSS recreation of the PDF flyer, originals extracted from the PDF) | owner request |
 | Tablet/phone header | CTA button wrapped vertically | nowrap, compact menu | UX fix |
 | SEO | basic WP metadata | unique titles/descriptions, JSON-LD, hidden h1s, key alt text, 404, icons, manifest | owner request |
 | Images | WP-served variants | local copies of originals, capped at 2560px (JPEG q90); marquee uses 840² crops | performance |
 
 ## Open decisions
-Hello-World post URL `/2026/05/11/hello-world/` (retire vs redirect); analytics; CMS/editing workflow; Vercel plan/ownership; production DNS.
+CMS/editing workflow; Google Business Profile; Search Console. Hello-World post URL now returns 404 (decided: no redirect needed).

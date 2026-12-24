@@ -3,9 +3,9 @@
   "route": "/",
   "title": "すぎのこスクール｜レドモンドの日本語保育園・幼稚園（1歳〜5歳）",
   "description": "ワシントン州レドモンドにある日本語の保育園・幼稚園、すぎのこスクール（Suginoko School）。1歳から5歳まで、日本語・日本の文化・季節行事・手作り給食を大切に、一人ひとりの「やる気の芽」を育てます。見学受付中。",
-  "ogTitle": "すぎのこスクール",
+  "ogTitle": "すぎのこスクール｜レドモンドの日本語保育園・幼稚園",
   "ogDescription": "ワシントン州レドモンドにある日本語の保育園・幼稚園、すぎのこスクール（Suginoko School）。1歳から5歳まで、日本語・日本の文化・季節行事・手作り給食を大切に、一人ひとりの「やる気の芽」を育てます。見学受付中。",
-  "ogImage": "https://suginokoschool.com/wp-content/uploads/2026/05/crayon_frame_photo.png",
+  "ogImage": "https://suginokoschool.com/wp-content/uploads/og/og-home.jpg",
   "bodyClass": "home wp-singular page-template page-template-template-page-w-hero page page-id-4 wp-custom-logo wp-embed-responsive wp-theme-pubassembler is-block-theme customizer-styles-applied jetpack-reblog-enabled",
   "robots": "max-image-preview:large",
   "srH1": "すぎのこスクール｜レドモンドの日本語保育園・幼稚園"
@@ -16,7 +16,7 @@
   "description": "すぎのこスクールの園長あいさつ、あゆみ、スタッフ紹介、施設紹介。1997年創立、ワシントン州レドモンドで日本語による保育・幼児教育を行っています。",
   "ogTitle": "園について",
   "ogDescription": "すぎのこスクールの園長あいさつ、あゆみ、スタッフ紹介、施設紹介。1997年創立、ワシントン州レドモンドで日本語による保育・幼児教育を行っています。",
-  "ogImage": "https://suginokoschool.com/wp-content/uploads/2026/07/b_suginoko1-edited.jpg",
+  "ogImage": "https://suginokoschool.com/wp-content/uploads/og/og-about.jpg",
   "bodyClass": "wp-singular page-template-default page page-id-1454 wp-custom-logo wp-embed-responsive wp-theme-pubassembler is-block-theme customizer-styles-applied jetpack-reblog-enabled",
   "robots": "max-image-preview:large",
   "srH1": "園について"
@@ -27,7 +27,7 @@
   "description": "すぎのこスクールの保育園（ほし組・にじ組・かぜ組・そら組）と幼稚園のクラス案内。日本語で過ごす一日の流れや活動内容をご紹介します。",
   "ogTitle": "クラス案内",
   "ogDescription": "すぎのこスクールの保育園（ほし組・にじ組・かぜ組・そら組）と幼稚園のクラス案内。日本語で過ごす一日の流れや活動内容をご紹介します。",
-  "ogImage": "https://suginokoschool.com/wp-content/uploads/2026/05/hoshi_top.jpg",
+  "ogImage": "https://suginokoschool.com/wp-content/uploads/og/og-class.jpg",
   "bodyClass": "wp-singular page-template-default page page-id-59 wp-custom-logo wp-embed-responsive wp-theme-pubassembler is-block-theme customizer-styles-applied jetpack-reblog-enabled",
   "robots": "max-image-preview:large",
   "srH1": "クラス案内（園での生活）"
@@ -38,7 +38,7 @@
   "description": "十五夜、ハロウィン、七五三、クリスマス、お正月、お餅つき、節分、ひな祭り、運動会、夏祭りなど、日本ならではの季節行事を一年を通して楽しむ、すぎのこスクールの年間行事をご紹介します。",
   "ogTitle": "年間行事",
   "ogDescription": "十五夜、ハロウィン、七五三、クリスマス、お正月、お餅つき、節分、ひな祭り、運動会、夏祭りなど、日本ならではの季節行事を一年を通して楽しむ、すぎのこスクールの年間行事をご紹介します。",
-  "ogImage": "https://suginokoschool.com/wp-content/uploads/2026/06/image_123927839.jpg",
+  "ogImage": "https://suginokoschool.com/wp-content/uploads/og/og-events.jpg",
   "bodyClass": "wp-singular page-template-default page page-id-179 wp-custom-logo wp-embed-responsive wp-theme-pubassembler is-block-theme customizer-styles-applied jetpack-reblog-enabled",
   "robots": "max-image-preview:large",
   "srH1": "年間行事"
@@ -49,7 +49,7 @@
   "description": "すぎのこスクールでは、子どもたちの健やかな成長を支える手作りの給食と食育を大切にしています。給食の時間や献立への取り組みをご紹介します。",
   "ogTitle": "給食・食育",
   "ogDescription": "すぎのこスクールでは、子どもたちの健やかな成長を支える手作りの給食と食育を大切にしています。給食の時間や献立への取り組みをご紹介します。",
-  "ogImage": "https://suginokoschool.com/wp-content/uploads/2026/07/lunch_3_newyear.jpg",
+  "ogImage": "https://suginokoschool.com/wp-content/uploads/og/og-meals.jpg",
   "bodyClass": "wp-singular page-template-default page page-id-1088 wp-custom-logo wp-embed-responsive wp-theme-pubassembler is-block-theme customizer-styles-applied jetpack-reblog-enabled",
   "robots": "max-image-preview:large"
  },
@@ -59,7 +59,7 @@
   "description": "すぎのこスクールからのお知らせ。見学を随時受け付けています。入園をご希望の方はメール（contact@suginokoschool.com）またはお電話（425-869-7651）でお問い合わせください。",
   "ogTitle": "お知らせ・見学のご案内",
   "ogDescription": "すぎのこスクールからのお知らせ。見学を随時受け付けています。入園をご希望の方はメール（contact@suginokoschool.com）またはお電話（425-869-7651）でお問い合わせください。",
-  "ogImage": "https://suginokoschool.com/wp-content/uploads/2026/07/kaze_1.jpg",
+  "ogImage": "https://suginokoschool.com/wp-content/uploads/og/og-news.jpg",
   "bodyClass": "wp-singular page-template-default page page-id-10 wp-custom-logo wp-embed-responsive wp-theme-pubassembler is-block-theme customizer-styles-applied jetpack-reblog-enabled",
   "robots": "max-image-preview:large",
   "srH1": "お知らせ"
@@ -71,7 +71,7 @@
   "description": "すぎのこスクール幼稚部 2027年度（2027-2028年）新入園申込み受付。対象：2027年8月31日時点で満2歳〜。申込期間：{{enrollPeriodFull}}。お申込みフォームはこちら。",
   "ogTitle": "2027年度 幼稚部 入園募集",
   "ogDescription": "すぎのこスクール幼稚部 2027年度（2027-2028年）新入園申込み受付。対象：2027年8月31日時点で満2歳〜。申込期間：{{enrollPeriodFull}}。お申込みフォームはこちら。",
-  "ogImage": "https://suginokoschool.com/wp-content/uploads/2026/05/crayon_frame_photo.png",
+  "ogImage": "https://suginokoschool.com/wp-content/uploads/og/og-enrollment.jpg",
   "bodyClass": "wp-singular page-template-default page page-id-enrollment wp-custom-logo wp-embed-responsive wp-theme-pubassembler is-block-theme customizer-styles-applied jetpack-reblog-enabled",
   "robots": "max-image-preview:large",
   "cssFrom": "news"

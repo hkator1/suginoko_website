@@ -11,9 +11,9 @@ Unique keyword-aware `<title>` + meta description per page; one `<h1>` per page 
 
 ## Next (needs the owner or data)
 1. Claim/verify **Google Business Profile** (category: Preschool / Child care agency; hours; photos; link the site); fix listings on MapQuest, Care.com, childcarecenter.us, Yelp, Facebook, Japanese community sites (Youmaga, 北米報知 napost).
-2. Submit `https://suginokoschool.com/sitemap.xml` in the **existing Search Console** property after DNS cutover.
+2. Submit `https://suginokoschool.com/sitemap.xml` in the **existing Search Console** property (DNS already cut over — do this now).
 3. Add meaningful **alt text** to photos (currently empty, copied 1:1; needs owner approval + per-photo review) and descriptive filenames.
 4. Add an **English summary** (or `/en/` page) for English-searching parents — needs approval of copy.
 5. Add opening **days** to structured data (only "8am–6pm" is published), a FAQ section (見学の流れ, 年齢, 費用) and tuition info if the owner wants it public.
-6. Analytics (GA4 or privacy-friendly) once the owner chooses; none exists on the school's own site today (only WordPress.com stats, removed).
-7. Decide the old `/2026/05/11/hello-world/` URL (still indexed on WordPress): redirect to `/`.
+6. Analytics: Vercel Web Analytics + click events are live (`site/js/analytics.js`). Optionally add GA4 later.
+7. Old `/2026/05/11/hello-world/` now returns 404 on the new site (fine; ask Google to remove it in Search Console if it is still indexed).
